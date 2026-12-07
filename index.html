@@ -157,8 +157,6 @@ footer.site a{color:var(--text)}
 /* Gallery */
 .gal-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 .gal-nav{display:flex;gap:8px}
-.gal-nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(115,230,242,.4);background:rgba(13,31,38,.8);color:var(--cyan);font-size:26px;line-height:1;cursor:pointer}
-.gal-nav button:hover{border-color:var(--gold);color:var(--gold)}
 .gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 18px;scrollbar-width:thin;scrollbar-color:var(--cyan-deep) transparent}
 .gal figure{margin:0;flex:0 0 min(640px,84vw);scroll-snap-align:start;min-width:0}
 .gal img{width:100%;height:auto;border-radius:var(--r-card);border:1px solid var(--glass-line);background:var(--panel)}
@@ -364,7 +362,6 @@ footer.site nav a{display:inline-block;padding:10px 4px;min-height:44px}
   .cue{display:none}
   section.block{padding-inline:18px}
   h2{font-size:clamp(26px,7.4vw,34px)}
-  .gal-nav button{width:48px;height:48px}
   .store-badge img{height:56px!important}
   .btns{flex-direction:column;align-items:center}
   .reel .card{flex-basis:min(300px,80vw)}
@@ -374,6 +371,49 @@ footer.site nav a{display:inline-block;padding:10px 4px;min-height:44px}
   .trailer-toggle{width:44px;height:44px}
 }
 @media (max-width:380px){.stats{gap:8px}.stat{padding:18px 8px 14px}.s-lab{font-size:13px}}
+
+/* Game ring button (from the game design system: disc, ticks, arcs, icon) */
+.ringbtn{all:unset;box-sizing:border-box;position:relative;width:54px;height:54px;flex:none;cursor:pointer;display:inline-block;-webkit-tap-highlight-color:transparent}
+.ringbtn>span{position:absolute;inset:0;pointer-events:none}
+.ringbtn .r-disc{background:url(assets/ui/ring/ring_disc.png) center/100% no-repeat;transition:filter .3s}
+.ringbtn .r-ticks{inset:3px;background:var(--cyan);-webkit-mask:url(assets/ui/ring/ring_ticks.png) center/100% no-repeat;mask:url(assets/ui/ring/ring_ticks.png) center/100% no-repeat;opacity:.45;animation:spin 18s linear infinite}
+.ringbtn .r-arcs{inset:-4px;background:var(--cyan);-webkit-mask:url(assets/ui/ring/ring_arcs.png) center/100% no-repeat;mask:url(assets/ui/ring/ring_arcs.png) center/100% no-repeat;filter:drop-shadow(0 0 6px rgba(115,230,242,.7));transition:transform .6s var(--ease),background .3s}
+.ringbtn .r-ic{inset:30%;background:var(--cyan);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;transition:background .3s,transform .3s var(--ease)}
+.ringbtn:hover .r-arcs,.ringbtn:focus-visible .r-arcs{transform:rotate(120deg);background:var(--gold)}
+.ringbtn:hover .r-ic,.ringbtn:focus-visible .r-ic{background:var(--gold)}
+.ringbtn:active .r-ic{transform:scale(.85)}
+.ringbtn:focus-visible{outline:2px solid var(--cyan);outline-offset:4px;border-radius:50%}
+.ringbtn:disabled{opacity:.35;cursor:default}
+.ringbtn:disabled .r-arcs{transform:none;background:var(--cyan)}
+/* arrows: the icon points right; flip for the direction that goes left */
+.gal-prev .r-ic{transform:scaleX(-1)} [dir=rtl] .gal-prev .r-ic{transform:none}
+[dir=rtl] .gal-next .r-ic{transform:scaleX(-1)}
+.gal-nav{gap:12px}
+.gal-dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
+.gal-dots button{all:unset;cursor:pointer;width:26px;height:26px;display:grid;place-items:center}
+.gal-dots button::before{content:"";width:8px;height:8px;border-radius:999px;background:rgba(115,230,242,.3);transition:width .35s var(--ease),background .35s}
+.gal-dots button[aria-selected=true]::before{width:26px;background:linear-gradient(90deg,var(--cyan),var(--gold))}
+.gal-dots button:focus-visible{outline:2px solid var(--cyan);border-radius:8px}
+.gal figure.cur img{border-color:rgba(255,199,77,.45)}
+/* hangar card icons */
+.hg-ic{position:absolute;top:16px;inset-inline-start:18px;width:46px;height:46px;border-radius:14px;background:rgba(115,230,242,.1);border:1px solid rgba(115,230,242,.3);display:block}
+.hg-ic::after{content:"";position:absolute;inset:10px;background:var(--cyan);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.reel .card:hover .hg-ic::after{background:var(--gold)}
+/* music button */
+.ringbtn.music{position:fixed;top:12px;inset-inline-end:calc(14px + 172px);z-index:51;width:46px;height:46px}
+.ringbtn.music .eq{position:absolute;inset:auto 0 -12px 0;display:flex;justify-content:center;gap:2px;height:9px;align-items:flex-end;opacity:0;transition:opacity .3s}
+.ringbtn.music .eq i{width:3px;background:var(--gold);border-radius:2px;height:3px}
+.ringbtn.music[aria-pressed=true] .eq{opacity:1}
+.ringbtn.music[aria-pressed=true] .eq i{animation:eq .9s ease-in-out infinite}
+.ringbtn.music[aria-pressed=true] .eq i:nth-child(2){animation-delay:.2s}.ringbtn.music[aria-pressed=true] .eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{50%{height:9px}}
+.ringbtn.music[aria-pressed=false] .r-ic{opacity:.6}
+.ringbtn.music[aria-pressed=false] .r-ic::after{content:"";position:absolute}
+.music-hint{position:fixed;top:66px;inset-inline-end:150px;z-index:51;background:rgba(8,19,24,.85);border:1px solid rgba(255,199,77,.5);color:var(--text);font-size:12.5px;font-weight:700;border-radius:999px;padding:6px 12px;opacity:0;transform:translateY(-6px);transition:opacity .4s,transform .4s;pointer-events:none;backdrop-filter:blur(6px)}
+.music-hint.show{opacity:1;transform:none}
+@media (max-width:760px){.ringbtn.music{top:calc(9px + env(safe-area-inset-top));inset-inline-end:calc(14px + 186px);width:44px;height:44px}.music-hint{inset-inline-end:14px;top:calc(64px + env(safe-area-inset-top))}}
+@media (max-width:359px){.ringbtn.music{inset-inline-end:auto;inset-inline-start:12px}}
+@media (prefers-reduced-motion:reduce){.ringbtn .r-ticks,.ringbtn.music .eq i{animation:none!important}}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="قناص السماء | Sky Hunter">
@@ -396,6 +436,8 @@ footer.site nav a{display:inline-block;padding:10px 4px;min-height:44px}
 <body class="ar">
 <a class="skip" href="#main"><span data-l="ar">تخطَّ إلى المحتوى</span><span data-l="en">Skip to content</span></a>
 
+<button type="button" class="ringbtn music" id="musicBtn" aria-pressed="false" aria-label="تشغيل موسيقى اللعبة / Play game music"><span class="r-disc"></span><span class="r-ticks"></span><span class="r-arcs"></span><span class="r-ic" style="--ic:url(assets/ui/icons/sound.png)"></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+<audio id="bgm" src="assets/audio/own-the-sky.mp3" loop preload="none"></audio>
 <div class="lang" role="group" aria-label="Language">
   <button type="button" data-k="ar" class="on" aria-pressed="true">العربية</button>
   <button type="button" data-k="en" aria-pressed="false">English</button>
@@ -508,11 +550,12 @@ footer.site nav a{display:inline-block;padding:10px 4px;min-height:44px}
     <div class="gal-head">
       <h2 class="reveal" style="margin:0"><span data-l="ar">عِش <em>المعركة</em></span><span data-l="en">Live the <em>battle</em></span></h2>
       <div class="gal-nav">
-        <button type="button" id="galPrev" aria-label="Previous / السابق">&#8250;</button>
-        <button type="button" id="galNext" aria-label="Next / التالي">&#8249;</button>
+        <button type="button" class="ringbtn gal-prev" id="galPrev" aria-label="Previous / السابق"><span class="r-disc"></span><span class="r-ticks"></span><span class="r-arcs"></span><span class="r-ic" style="--ic:url(assets/ui/icons/back.png)"></span></button>
+        <button type="button" class="ringbtn gal-next" id="galNext" aria-label="Next / التالي"><span class="r-disc"></span><span class="r-ticks"></span><span class="r-arcs"></span><span class="r-ic" style="--ic:url(assets/ui/icons/back.png)"></span></button>
       </div>
     </div>
     <div class="gal" id="gal" tabindex="0" aria-label="Gameplay screenshots"></div>
+    <div class="gal-dots" id="galDots" role="tablist" aria-label="Screenshots"></div>
   </section>
 
   <!-- 3. STATS -->
@@ -618,23 +661,23 @@ footer.site nav a{display:inline-block;padding:10px 4px;min-height:44px}
           <h2><span data-l="ar">طائرتك، <em>بتصميمك</em></span><span data-l="en">Your jet, <em>your way</em></span></h2>
         </div>
         <div class="reel" id="reel">
-          <article class="card"><span class="num">01</span>
+          <article class="card"><span class="num">01</span><span class="hg-ic" style="--ic:url(assets/ui/icons/boost.png)" aria-hidden="true"></span>
             <h3><span data-l="ar">المحرك</span><span data-l="en">Engine</span></h3>
             <p><span data-l="ar">سرعة أعلى وتسارع أسرع في كل معركة.</span><span data-l="en">Higher top speed and faster acceleration in every fight.</span></p>
             <div class="upg"><span class="chip"><span data-l="ar">سرعة</span><span data-l="en">Speed</span></span><span class="chip"><span data-l="ar">تسارع</span><span data-l="en">Acceleration</span></span></div></article>
-          <article class="card"><span class="num">02</span>
+          <article class="card"><span class="num">02</span><span class="hg-ic" style="--ic:url(assets/ui/icons/shield.png)" aria-hidden="true"></span>
             <h3><span data-l="ar">الدرع</span><span data-l="en">Armour</span></h3>
             <p><span data-l="ar">تحمّل أكثر قبل أن تُسقط طائرتك.</span><span data-l="en">Take more hits before you go down.</span></p>
             <div class="upg"><span class="chip"><span data-l="ar">متانة</span><span data-l="en">Durability</span></span></div></article>
-          <article class="card"><span class="num">03</span>
+          <article class="card"><span class="num">03</span><span class="hg-ic" style="--ic:url(assets/ui/icons/radar.png)" aria-hidden="true"></span>
             <h3><span data-l="ar">الرادار</span><span data-l="en">Radar</span></h3>
             <p><span data-l="ar">تكتشف الأهداف من مسافة أبعد.</span><span data-l="en">Spot targets from further away.</span></p>
             <div class="upg"><span class="chip"><span data-l="ar">مدى</span><span data-l="en">Range</span></span></div></article>
-          <article class="card"><span class="num">04</span>
+          <article class="card"><span class="num">04</span><span class="hg-ic" style="--ic:url(assets/ui/icons/missile.png)" aria-hidden="true"></span>
             <h3><span data-l="ar">الأسلحة</span><span data-l="en">Weapons</span></h3>
             <p><span data-l="ar">صواريخ ورشاش أقوى لكل نوع من الأهداف.</span><span data-l="en">Stronger missiles and guns for every type of target.</span></p>
             <div class="upg"><span class="chip"><span data-l="ar">صواريخ</span><span data-l="en">Missiles</span></span><span class="chip"><span data-l="ar">رشاش</span><span data-l="en">Gun</span></span></div></article>
-          <article class="card"><span class="num">05</span>
+          <article class="card"><span class="num">05</span><span class="hg-ic" style="--ic:url(assets/ui/icons/livery.png)" aria-hidden="true"></span>
             <h3><span data-l="ar">الطلاء</span><span data-l="en">Paint</span></h3>
             <p><span data-l="ar">غيّر لون طائرتك وكن مميزاً في السماء.</span><span data-l="en">Change your jet's colours and stand out in the sky.</span></p>
             <div class="upg"><span class="chip"><span data-l="ar">تخصيص</span><span data-l="en">Custom</span></span></div></article>
@@ -746,7 +789,7 @@ footer.site nav a{display:inline-block;padding:10px 4px;min-height:44px}
     document.title=T[l][0]; var md=document.querySelector('meta[name=description]'); if(md) md.setAttribute('content',T[l][1]);
     try{ var u=new URL(location.href); if(l==='en') u.searchParams.set('lang','en'); else u.searchParams.delete('lang'); history.replaceState(null,'',u.pathname+u.search+u.hash); }catch(e){}
   }
-  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.k)})});
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.k); window.dispatchEvent(new Event('resize'));})});
   try{ var q=new URLSearchParams(location.search).get('lang'); var s=(q==='en'||q==='ar')?q:localStorage.getItem('sh-lang'); if(s==='en'||s==='ar') setLang(s); }catch(e){}
 
   /* Dynamic content from data/site.json */
@@ -777,8 +820,6 @@ footer.site nav a{display:inline-block;padding:10px 4px;min-height:44px}
     });
     // Gallery nav
     var step=function(dir){ var f=gal.querySelector('figure'); var w=f?f.getBoundingClientRect().width+16:300; var rtl=getComputedStyle(gal).direction==='rtl'; gal.scrollBy({left:(rtl?-dir:dir)*w, behavior:'smooth'}) };
-    document.getElementById('galPrev').onclick=function(){step(-1)};
-    document.getElementById('galNext').onclick=function(){step(1)};
     gal.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft'){step(document.documentElement.dir==='rtl'?1:-1)} if(e.key==='ArrowRight'){step(document.documentElement.dir==='rtl'?-1:1)} });
     // reveal dynamic items
     document.querySelectorAll('#updateList .reveal,#gal .reveal').forEach(function(el){el.classList.add('in')});
@@ -830,7 +871,7 @@ footer.site nav a{display:inline-block;padding:10px 4px;min-height:44px}
       var wrapTop=-reelWrap.getBoundingClientRect().top, span=reelWrap.offsetHeight-window.innerHeight;
       var rp2=clamp(wrapTop/span);
       var max=Math.max(0,reel.scrollWidth-window.innerWidth);
-      reel.style.transform='translate3d('+(-max*rp2)+'px,0,0)';
+      var dirSign=(document.documentElement.dir==='rtl')?1:-1; reel.style.transform='translate3d('+(dirSign*max*rp2)+'px,0,0)';
       reelBar.style.width=(rp2*100)+'%';
     }
   }
@@ -1031,6 +1072,52 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     if(h&&wrap){ var w=wrap.getBoundingClientRect(), q=Math.max(0,Math.min(1,-w.top/Math.max(1,w.height-vh))); h.style.transform='scale('+(1.08+0.08*q).toFixed(3)+') translateX('+((q-.5)*-3).toFixed(2)+'%)'; }
   }
   addEventListener('scroll',function(){ if(!t){t=true;requestAnimationFrame(up)} },{passive:true}); addEventListener('resize',up); up();
+})();
+</script>
+
+<script>
+/* Gallery: dots, active slide, arrow state (works the same in Arabic and English) */
+(function(){
+  var gal=document.getElementById('gal'), dots=document.getElementById('galDots'); if(!gal||!dots) return;
+  var prev=document.getElementById('galPrev'), next=document.getElementById('galNext'), figs=[];
+  function cur(){ var box=gal.getBoundingClientRect(), mid=box.left+box.width/2, best=0, bd=1e9;
+    figs.forEach(function(f,i){ var r=f.getBoundingClientRect(), d=Math.abs(r.left+r.width/2-mid); if(d<bd){bd=d;best=i;} }); return best; }
+  function sync(){ var c=cur(); figs.forEach(function(f,i){ f.classList.toggle('cur',i===c); });
+    [].forEach.call(dots.children,function(b,i){ b.setAttribute('aria-selected',i===c?'true':'false'); });
+    prev.disabled=(c===0); next.disabled=(c===figs.length-1); }
+  function go(i){ var f=figs[i]; if(!f) return; var box=gal.getBoundingClientRect(), r=f.getBoundingClientRect();
+    gal.scrollBy({left:(r.left+r.width/2)-(box.left+box.width/2),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }
+  function build(){ figs=[].slice.call(gal.querySelectorAll('figure')); if(!figs.length) return false; dots.innerHTML='';
+    figs.forEach(function(f,i){ var b=document.createElement('button'); b.type='button'; b.setAttribute('role','tab'); b.setAttribute('aria-label',String(i+1)); b.addEventListener('click',function(){go(i)}); dots.appendChild(b); });
+    prev.onclick=function(){ go(Math.max(0,cur()-1)); }; next.onclick=function(){ go(Math.min(figs.length-1,cur()+1)); };
+    sync(); return true; }
+  var t=setInterval(function(){ if(build()) clearInterval(t); },250);
+  var tk=false; gal.addEventListener('scroll',function(){ if(!tk){tk=true;requestAnimationFrame(function(){tk=false;sync();});} },{passive:true});
+  document.querySelectorAll('.lang button').forEach(function(b){ b.addEventListener('click',function(){ setTimeout(function(){ go(0); sync(); },50); }); });
+})();
+/* Game music: browsers block sound until the visitor interacts, so the theme starts on the first tap, click or key press.
+   The choice is remembered; pressing the button stops it for good. */
+(function(){
+  var a=document.getElementById('bgm'), btn=document.getElementById('musicBtn'); if(!a||!btn) return;
+  var KEY='sh-music', off=false; try{ off=localStorage.getItem(KEY)==='off'; }catch(e){}
+  var hint=document.createElement('div'); hint.className='music-hint'; hint.setAttribute('aria-hidden','true');
+  hint.innerHTML='<span data-l="ar">🎵 الموسيقى تبدأ مع أول لمسة</span><span data-l="en">🎵 Music starts on your first tap</span>'; document.body.appendChild(hint);
+  function ui(){ var on=!a.paused; btn.setAttribute('aria-pressed',on?'true':'false'); btn.setAttribute('aria-label',on?'إيقاف الموسيقى / Mute music':'تشغيل موسيقى اللعبة / Play game music'); }
+  function fade(to,ms,done){ var from=a.volume, t0=performance.now(); (function s(n){ var k=Math.min(1,(n-t0)/ms); a.volume=from+(to-from)*k; if(k<1) requestAnimationFrame(s); else if(done) done(); })(t0); }
+  function play(){ a.volume=0; var p=a.play(); if(p&&p.then) p.then(function(){ fade(.35,1500); ui(); }).catch(ui); hint.classList.remove('show'); }
+  function stop(){ fade(0,500,function(){ a.pause(); ui(); }); }
+  btn.addEventListener('click',function(e){ e.stopPropagation(); if(a.paused){ off=false; try{localStorage.setItem(KEY,'on')}catch(x){} play(); } else { off=true; try{localStorage.setItem(KEY,'off')}catch(x){} stop(); } });
+  a.addEventListener('play',ui); a.addEventListener('pause',ui);
+  if(!off){
+    // try straight away (works where the browser allows it), otherwise on the first interaction
+    var p=a.play(); if(p&&p.then) p.then(function(){ a.volume=0; fade(.35,1500); ui(); }).catch(function(){
+      setTimeout(function(){ if(a.paused) hint.classList.add('show'); },1200); setTimeout(function(){ hint.classList.remove('show'); },6500);
+      var first=function(ev){ if(btn.contains(ev.target)) return; ['pointerdown','keydown','touchstart'].forEach(function(t){ removeEventListener(t,first,true); }); if(!off&&a.paused) play(); };
+      ['pointerdown','keydown','touchstart'].forEach(function(t){ addEventListener(t,first,{capture:true,passive:true}); });
+    });
+  }
+  document.addEventListener('visibilitychange',function(){ if(document.hidden&&!a.paused){ a.pause(); a._resume=true; } else if(!document.hidden&&a._resume){ a._resume=false; a.play().catch(function(){}); } });
+  ui();
 })();
 </script>
 </body>
