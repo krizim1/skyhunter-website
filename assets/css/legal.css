@@ -1,0 +1,73 @@
+/* Shared design layer for the legal pages: matches the main site */
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(27,135,151,.28),transparent 70%),var(--bg)}
+.progress-line{position:fixed;top:0;inset-inline:0;height:3px;z-index:30;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--cyan),var(--gold))}
+[dir=rtl] .progress-line{transform-origin:100% 50%}
+.topbar{background:rgba(8,19,24,.78)}
+.topbar .in{max-width:1120px}
+.topbar a.brand{gap:12px}
+.topbar a.brand img{height:30px}
+body.ar .topbar a.brand span[data-l=ar],body.en .topbar a.brand span[data-l=en]{display:inline-flex}
+.topbar a.brand span{align-items:center;gap:6px;border:1px solid rgba(115,230,242,.3);border-radius:var(--r-pill);padding:5px 12px;color:var(--cyan);font-size:13px;transition:border-color .3s,color .3s}
+.topbar a.brand:hover span{border-color:var(--gold);color:var(--gold)}
+.lang button{padding:8px 14px}
+/* Hero band with game artwork */
+header.doc{max-width:none;position:relative;overflow:hidden;padding:clamp(56px,9vw,110px) 20px clamp(36px,5vw,56px);margin:0;isolation:isolate}
+header.doc::before{content:"";position:absolute;inset:0;z-index:-2;background:url(../art/hangar-960.webp) center 40%/cover no-repeat;opacity:.38;transform:scale(1.06)}
+@media (min-width:961px){header.doc::before{background-image:url(../art/hangar.webp)}}
+header.doc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,19,24,.55),rgba(8,19,24,.75) 55%,var(--bg)),linear-gradient(90deg,rgba(8,19,24,.6),transparent 60%)}
+header.doc>*{max-width:1120px;margin-inline:auto}
+header.doc .eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(115,230,242,.35);background:rgba(13,31,38,.6);border-radius:var(--r-pill);padding:6px 14px;letter-spacing:.06em}
+header.doc .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+header.doc>p.eyebrow{display:table;margin-inline-start:max(0px,calc((100% - 1120px)/2));margin-inline-end:auto}
+h1{font-size:clamp(34px,6vw,60px);margin:18px auto 14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.meta span{margin:0;border:1px solid var(--glass-line);background:rgba(13,31,38,.7);border-radius:var(--r-pill);padding:4px 12px;font-size:13px}
+/* Layout: sticky contents + clauses */
+main{max-width:1120px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start;padding-top:12px}
+main>*{grid-column:2;min-width:0}
+.toc{grid-column:1;grid-row:1 / span 20;position:sticky;top:84px;background:var(--panel);border:1px solid var(--glass-line);border-radius:var(--r-card);padding:16px}
+.toc p{margin:0 0 10px;color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px;max-height:calc(100vh - 180px);overflow:auto;scrollbar-width:thin}
+.toc a{display:flex;gap:10px;align-items:baseline;padding:7px 10px;border-radius:10px;color:var(--dim);text-decoration:none;font-size:14px;line-height:1.5;transition:background .25s,color .25s}
+.toc a b{color:var(--cyan);font-variant-numeric:tabular-nums;font-size:12px;min-width:18px}
+.toc a:hover{background:rgba(115,230,242,.08);color:var(--text)}
+.toc a.on{background:linear-gradient(135deg,rgba(115,230,242,.16),rgba(255,199,77,.1));color:var(--gold)}
+.toc a.on b{color:var(--gold)}
+article.clause{scroll-margin-top:84px;transition:border-color .4s,transform .5s var(--ease),opacity .6s var(--ease)}
+article.clause:target,article.clause.on{border-color:rgba(255,199,77,.45)}
+article.clause.on::before{background:linear-gradient(var(--gold),transparent)}
+article.clause h2 .n{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:9px;background:rgba(115,230,242,.12);border:1px solid rgba(115,230,242,.3);font-size:14px;padding:0 6px}
+.js-reveal article.clause{opacity:0;transform:translateY(18px)}
+.js-reveal article.clause.in{opacity:1;transform:none}
+.contact{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,rgba(13,31,38,.9),rgba(27,135,151,.12))}
+.contact::before{content:"";flex:none;width:52px;height:52px;border-radius:14px;background:url(../brand/store/icon-224.webp) center/cover;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.links .pill{min-height:44px;transition:transform .3s var(--ease),border-color .3s}
+.links .pill:hover{transform:translateY(-2px);border-color:var(--gold)}
+.to-top{position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:25;width:46px;height:46px;border-radius:50%;border:1px solid rgba(115,230,242,.45);background:rgba(8,19,24,.8);color:var(--cyan);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .3s,transform .3s;backdrop-filter:blur(8px)}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top svg{width:18px;height:18px;fill:currentColor}
+/* Footer matching the main site */
+footer.site{text-align:start;padding:34px 20px calc(40px + env(safe-area-inset-bottom))}
+footer.site .row{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between;align-items:center}
+footer.site .row+.row{margin-top:18px}
+footer.site img.flogo{height:auto;width:120px;opacity:.9;margin-bottom:6px}
+footer.site nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+footer.site nav a{color:var(--text);text-decoration:none;padding:10px 2px;display:inline-block}
+.badges{display:flex;gap:10px;flex-wrap:wrap}
+.badges img{height:44px;width:auto;transition:transform .25s var(--ease)}
+.badges a:hover img{transform:translateY(-2px)}
+@media (max-width:960px){
+  main{grid-template-columns:minmax(0,1fr)}
+  main>*{grid-column:1}
+  .toc{grid-row:auto;position:relative;top:0;padding:12px}
+  .toc ol{display:flex;gap:6px;overflow-x:auto;max-height:none;padding-bottom:4px;scrollbar-width:none}
+  .toc ol::-webkit-scrollbar{display:none}
+  .toc a{flex:none;border:1px solid var(--glass-line);border-radius:var(--r-pill);padding:8px 12px;white-space:nowrap}
+}
+@media (max-width:600px){
+  article.clause{padding:18px 18px}
+  .contact{flex-direction:column;align-items:flex-start}
+  .topbar a.brand img{height:26px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js-reveal article.clause{opacity:1;transform:none}article.clause{transition:none}}

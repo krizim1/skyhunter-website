@@ -63,12 +63,13 @@ article.clause .muted{color:var(--dim);font-size:14px}
 .pill.gold{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
 footer.site{border-top:1px solid var(--glass-line);color:var(--dim);font-size:13px;padding:24px 20px 40px;text-align:center}
 </style>
+<link rel="stylesheet" href="assets/css/legal.css">
 </head>
 <body class="ar">
 
 <div class="topbar">
   <div class="in">
-    <a class="brand" href="index.html"><img src="assets/brand/logo.png" alt="قناص السماء | Sky Hunter"><span data-l="ar">الرئيسية</span><span data-l="en">Home</span></a>
+    <a class="brand" href="index.html"><img src="assets/brand/logo.webp" alt="قناص السماء | Sky Hunter" width="1040" height="474"><span data-l="ar">الرئيسية</span><span data-l="en">Home</span></a>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-k="ar" class="on" aria-pressed="true">العربية</button>
       <button type="button" data-k="en" aria-pressed="false">English</button>
@@ -174,7 +175,28 @@ footer.site{border-top:1px solid var(--glass-line);color:var(--dim);font-size:13
   </div>
 </main>
 
-<footer class="site">© 2026 Balloora Corporate (Balora Jaraj) · Riyadh, Saudi Arabia</footer>
+<footer class="site">
+  <div class="row">
+    <div>
+      <a href="index.html"><img class="flogo" src="assets/brand/logo.webp" alt="قناص السماء | Sky Hunter" width="120" height="55" loading="lazy"></a>
+      <div><span data-l="ar">© 2026 بلورة كوربوريت (شركة بلورة جراج) · الرياض، المملكة العربية السعودية</span><span data-l="en">© 2026 Balloora Corporate (Balora Jaraj) · Riyadh, Saudi Arabia</span></div>
+    </div>
+    <div class="badges">
+      <a href="https://apps.apple.com/us/app/sky-hunter-air-defense/id6837756530" rel="noopener"><img src="assets/badges/app-store.png" alt="Download on the App Store" width="795" height="231" loading="lazy"></a>
+      <a href="https://play.google.com/store/apps/details?id=com.balloora.skyhunter" rel="noopener"><img src="assets/badges/google-play.png" alt="Get it on Google Play" width="795" height="231" loading="lazy"></a>
+    </div>
+  </div>
+  <div class="row">
+    <nav aria-label="Legal">
+      <a href="index.html"><span data-l="ar">الرئيسية</span><span data-l="en">Home</span></a>
+      <a href="terms.html"><span data-l="ar">شروط الاستخدام</span><span data-l="en">Terms of use</span></a>
+      <a href="privacy.html"><span data-l="ar">سياسة الخصوصية</span><span data-l="en">Privacy policy</span></a>
+      <a href="delete-account.html"><span data-l="ar">حذف الحساب</span><span data-l="en">Delete account</span></a>
+      <a href="mailto:info@balloora.com">info@balloora.com</a>
+    </nav>
+    <nav aria-label="Balloora social media"><a href="https://www.instagram.com/balloora_/" target="_blank" rel="noopener me">Instagram</a><a href="https://x.com/balloora_" target="_blank" rel="noopener me">X</a><a href="https://www.tiktok.com/@balloora_" target="_blank" rel="noopener me">TikTok</a><a href="https://www.linkedin.com/company/balloora" target="_blank" rel="noopener me">LinkedIn</a></nav>
+  </div>
+</footer>
 
 <script>
 (function(){
@@ -187,8 +209,9 @@ footer.site{border-top:1px solid var(--glass-line);color:var(--dim);font-size:13
     try{localStorage.setItem('sh-lang',l)}catch(e){}
   }
   document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.k)})});
-  try{var s=localStorage.getItem('sh-lang'); if(s==='en'||s==='ar') setLang(s);}catch(e){}
+  try{var q=new URLSearchParams(location.search).get('lang');var s=(q==='en'||q==='ar')?q:localStorage.getItem('sh-lang'); if(s==='en'||s==='ar') setLang(s);}catch(e){}
 })();
 </script>
+<script src="assets/js/legal.js" defer></script>
 </body>
 </html>
