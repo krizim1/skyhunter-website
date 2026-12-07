@@ -1,0 +1,190 @@
+{
+  "updated": "2026-12-07",
+  "updates": [
+    {
+      "date": "2026-12-06",
+      "ar": "كل طائرات قناص السماء العشرين، الآن في عارض ثلاثي الأبعاد داخل هذا الموقع. أدِرها، واكتشف تفاصيلها، واختر طائرتك المفضلة!",
+      "en": "All 20 Sky Hunter jets, now in a 3D viewer right on this site. Spin them, explore every detail, and pick your favorite!"
+    },
+    {
+      "date": "2026-12-05",
+      "ar": "شعار وأيقونة جديدان يليقان بالسماء، ظهرا الآن داخل اللعبة.",
+      "en": "A bold new logo and app icon, now live in the game."
+    },
+    {
+      "date": "2026-12-05",
+      "ar": "شاشة معركة أنظف وأوضح: النتيجة داخل بطاقة طائرتك، والتنبيهات شفافة، والأزرار الجانبية أصغر حتى لا تحجب ساحة القتال. ركّز على الهدف!",
+      "en": "A sharper battle screen: your score sits inside your aircraft card, alerts are translucent, and side buttons shrink so nothing hides the battlefield. Keep your eyes on the sky!"
+    },
+    {
+      "date": "2026-12-04",
+      "ar": "واجهات أنظف على كل الهواتف: هوامش ثابتة تبقي العناصر مرتبة مهما كان حجم شاشتك.",
+      "en": "Cleaner menus on every phone: fixed margins keep everything neatly spaced, whatever your screen size."
+    },
+    {
+      "date": "2026-12-04",
+      "ar": "موسيقى جديدة تشحن حماسك، بما فيها موسيقى تصاحب لحظات المعركة.",
+      "en": "A new soundtrack to fuel your adrenaline, including battle music for the moments that matter most."
+    },
+    {
+      "date": "2026-12-01",
+      "ar": "هوية بصرية جديدة بالكامل: خط Alexandria، ولوحات زجاجية بحواف ناعمة، وقائمة رئيسية تأخذك مباشرة إلى السماء.",
+      "en": "A brand-new look: Alexandria typography, soft glass panels and a fresh main menu that puts you straight in the sky."
+    },
+    {
+      "date": "2026-11-30",
+      "ar": "قناص السماء متاحة الآن على App Store. حمّلها وابدأ مهمتك الأولى!",
+      "en": "Sky Hunter is now on the App Store. Download it and start your first mission!"
+    },
+    {
+      "date": "قيد التطوير",
+      "status": "soon",
+      "ar": "قريباً: شارات ثلاثية الأبعاد لكل إنجاز، وملف لاعب شخصي مع اختيار الدولة. إنجازك القادم بانتظارك!",
+      "en": "Coming soon: 3D badges for every achievement, and a personal player profile with country selection. Your next achievement is waiting!"
+    }
+  ],
+  "gallery": [
+    {
+      "src": "assets/shots/skyhunter_phone_gameplay.jpg",
+      "ar": "اللعب",
+      "en": "Gameplay"
+    },
+    {
+      "src": "assets/shots/skyhunter_phone_campaign.jpg",
+      "ar": "الحملة",
+      "en": "Campaign"
+    },
+    {
+      "src": "assets/shots/skyhunter_phone_hangar.jpg",
+      "ar": "الحظيرة",
+      "en": "Hangar"
+    },
+    {
+      "src": "assets/shots/skyhunter_phone_storm.jpg",
+      "ar": "العاصفة",
+      "en": "Storm"
+    },
+    {
+      "src": "assets/shots/skyhunter_phone_dawn_city.jpg",
+      "ar": "فجر المدينة",
+      "en": "Dawn over the city"
+    },
+    {
+      "src": "assets/shots/skyhunter_phone_briefing.jpg",
+      "ar": "الإحاطة",
+      "en": "Briefing"
+    },
+    {
+      "src": "assets/shots/skyhunter_phone_banking.jpg",
+      "ar": "الرصيد",
+      "en": "Balance"
+    }
+  ],
+  "jets": [
+    {
+      "id": "asifa",
+      "name": "Asifa",
+      "file": "assets/jets/Jet_asifa.glb"
+    },
+    {
+      "id": "barq",
+      "name": "Barq",
+      "file": "assets/jets/Jet_barq.glb"
+    },
+    {
+      "id": "falak",
+      "name": "Falak",
+      "file": "assets/jets/Jet_falak.glb"
+    },
+    {
+      "id": "ghaim",
+      "name": "Ghaim",
+      "file": "assets/jets/Jet_ghaim.glb"
+    },
+    {
+      "id": "hares",
+      "name": "Hares",
+      "file": "assets/jets/Jet_hares.glb"
+    },
+    {
+      "id": "hawam",
+      "name": "Hawam",
+      "file": "assets/jets/Jet_hawam.glb"
+    },
+    {
+      "id": "hazm",
+      "name": "Hazm",
+      "file": "assets/jets/Jet_hazm.glb"
+    },
+    {
+      "id": "jabbar",
+      "name": "Jabbar",
+      "file": "assets/jets/Jet_jabbar.glb"
+    },
+    {
+      "id": "kasir",
+      "name": "Kasir",
+      "file": "assets/jets/Jet_kasir.glb"
+    },
+    {
+      "id": "najm",
+      "name": "Najm",
+      "file": "assets/jets/Jet_najm.glb"
+    },
+    {
+      "id": "nimr",
+      "name": "Nimr",
+      "file": "assets/jets/Jet_nimr.glb"
+    },
+    {
+      "id": "raad",
+      "name": "Raad",
+      "file": "assets/jets/Jet_raad.glb"
+    },
+    {
+      "id": "rumh",
+      "name": "Rumh",
+      "file": "assets/jets/Jet_rumh.glb"
+    },
+    {
+      "id": "sahm",
+      "name": "Sahm",
+      "file": "assets/jets/Jet_sahm.glb"
+    },
+    {
+      "id": "saif",
+      "name": "Saif",
+      "file": "assets/jets/Jet_saif.glb"
+    },
+    {
+      "id": "samoom",
+      "name": "Samoom",
+      "file": "assets/jets/Jet_samoom.glb"
+    },
+    {
+      "id": "saqr",
+      "name": "Saqr",
+      "file": "assets/jets/Jet_saqr.glb"
+    },
+    {
+      "id": "shabah",
+      "name": "Shabah",
+      "file": "assets/jets/Jet_shabah.glb"
+    },
+    {
+      "id": "shaheen",
+      "name": "Shaheen",
+      "file": "assets/jets/Jet_shaheen.glb"
+    },
+    {
+      "id": "tayf",
+      "name": "Tayf",
+      "file": "assets/jets/Jet_tayf.glb"
+    }
+  ],
+  "links": {
+    "appstore": "https://apps.apple.com/sa/search?term=%D9%82%D9%86%D8%A7%D8%B5%20%D8%A7%D9%84%D8%B3%D9%85%D8%A7%D8%A1%20Sky%20Hunter",
+    "googleplay": "https://play.google.com/store/apps/details?id=com.balloora.skyhunter",
+    "appgallery": ""
+  }
+}

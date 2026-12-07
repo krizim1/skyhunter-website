@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حذف الحساب والبيانات | Delete Account · قناص السماء</title>
+<meta name="description" content="طريقة حذف حساب لعبة قناص السماء وبياناته | How to delete your Sky Hunter account and data.">
+<meta name="theme-color" content="#081318">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#081318; --panel:#0d1f26; --glass-line:#1b2a30; --cyan:#73e6f2; --cyan-deep:#1b8797;
+  --gold:#ffc74d; --gold-light:#ffe08a; --gold-deep:#e3992b; --gold-ink:#2a1e08; --text:#fff7e6; --dim:rgba(255,247,230,.68);
+  --r-card:20px; --r-pill:999px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text)}
+body{font-family:"Alexandria",system-ui,sans-serif;font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+[data-l]{display:none}
+body.ar [data-l=ar],body.en [data-l=en]{display:revert}
+body.ar [data-l=en],body.en [data-l=ar]{display:none}
+
+.topbar{position:sticky;top:0;z-index:20;background:rgba(8,19,24,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--glass-line)}
+.topbar .in{max-width:880px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.topbar a.brand{text-decoration:none;display:flex;align-items:center;gap:10px;color:var(--text);font-weight:800;font-size:15px}
+.topbar img{height:34px;width:auto}
+.lang{display:flex;gap:6px;background:rgba(13,31,38,.8);border:1px solid var(--glass-line);border-radius:var(--r-pill);padding:4px}
+.lang button{background:transparent;color:var(--text);border:0;border-radius:var(--r-pill);padding:6px 14px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.lang button.on{background:var(--gold);color:var(--gold-ink)}
+
+header.doc{max-width:880px;margin:0 auto;padding:48px 20px 24px}
+.eyebrow{color:var(--cyan);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px}
+h1{font-size:clamp(30px,5vw,46px);font-weight:900;line-height:1.15;margin:0 0 12px}
+h1 em{font-style:normal;color:var(--gold)}
+.meta{color:var(--dim);font-size:14px;margin:0}
+.meta span{display:inline-block;margin-inline-end:14px}
+main{max-width:880px;margin:0 auto;padding:8px 20px 60px}
+article.clause{background:linear-gradient(180deg,rgba(13,31,38,.92),rgba(10,26,32,.92));border:1px solid var(--glass-line);border-radius:var(--r-card);padding:22px 24px;margin:14px 0;position:relative;overflow:hidden}
+article.clause::before{content:"";position:absolute;inset-inline-start:0;top:0;width:3px;height:100%;background:linear-gradient(var(--cyan),transparent)}
+article.clause h2{font-size:20px;font-weight:800;margin:0 0 8px;color:var(--gold)}
+article.clause p,article.clause li{color:var(--text);opacity:.9;margin:6px 0}
+article.clause ul{padding-inline-start:22px;margin:6px 0}
+.step{display:flex;gap:14px;align-items:flex-start;margin:12px 0}
+.step b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--gold-ink);display:grid;place-items:center;font-weight:900}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pill{display:inline-flex;align-items:center;border:1px solid rgba(115,230,242,.35);color:var(--cyan);border-radius:var(--r-pill);padding:8px 16px;font-weight:700;font-size:14px;text-decoration:none}
+.pill.gold{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+footer.site{border-top:1px solid var(--glass-line);color:var(--dim);font-size:13px;padding:24px 20px 40px;text-align:center}
+</style>
+</head>
+<body class="ar">
+
+<div class="topbar">
+  <div class="in">
+    <a class="brand" href="index.html"><img src="assets/brand/logo.png" alt="قناص السماء | Sky Hunter"><span data-l="ar">الرئيسية</span><span data-l="en">Home</span></a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-k="ar" class="on" aria-pressed="true">العربية</button>
+      <button type="button" data-k="en" aria-pressed="false">English</button>
+    </div>
+  </div>
+</div>
+
+<header class="doc">
+  <p class="eyebrow"><span data-l="ar">حسابك</span><span data-l="en">Your account</span></p>
+  <h1>
+    <span data-l="ar">حذف <em>الحساب والبيانات</em></span>
+    <span data-l="en">Delete <em>Account and Data</em></span>
+  </h1>
+  <p class="meta">
+    <span data-l="ar">آخر تحديث: 20 نوفمبر 2026</span>
+    <span data-l="en">Last updated: 20 November 2026</span>
+  </p>
+</header>
+
+<main>
+  <!-- ARABIC -->
+  <div data-l="ar" dir="rtl">
+    <article class="clause"><h2>الطريقة الأسرع: من داخل اللعبة</h2>
+      <div class="step"><b>1</b><div>افتح اللعبة واذهب إلى <b>الإعدادات</b>.</div></div>
+      <div class="step"><b>2</b><div>انزل إلى آخر الصفحة واضغط <b>«حذف الحساب والبيانات»</b>.</div></div>
+      <div class="step"><b>3</b><div>أكّد الحذف. تحتاج اتصالاً بالإنترنت.</div></div></article>
+
+    <article class="clause"><h2>بدون اللعبة: اطلب الحذف بالبريد</h2>
+      <p>إن حذفت اللعبة أو لا تستطيع فتحها، أرسل إلى <a href="mailto:info@balloora.com">info@balloora.com</a> بعنوان «حذف حساب قنّاص السماء»، واذكر اسم الطيار وتاريخ تقريبي لآخر لعب. ننفّذ الطلب خلال 30 يوماً ونردّ عليك بالتأكيد.</p></article>
+
+    <article class="clause"><h2>ما الذي يُحذف؟</h2>
+      <ul><li>حسابك المجهول وكل تقدّمك المحفوظ في السحابة.</li><li>بيانات التحليلات المرتبطة بحسابك.</li><li>اسمك ونتائجك في لوحة الترتيب.</li><li>البيانات المحفوظة على جهازك (عند الحذف من داخل اللعبة).</li></ul></article>
+
+    <article class="clause"><h2>ما الذي قد يبقى؟</h2>
+      <p>سجلات الشراء التي يلزمنا القانون أو المتجر بالاحتفاظ بها، وبيانات مجمّعة لا تحدّد هويتك.</p></article>
+  </div>
+
+  <!-- ENGLISH -->
+  <div data-l="en" dir="ltr">
+    <article class="clause"><h2>Fastest: inside the game</h2>
+      <div class="step"><b>1</b><div>Open the game and go to <b>Settings</b>.</div></div>
+      <div class="step"><b>2</b><div>Scroll to the bottom and tap <b>«Delete account and data»</b>.</div></div>
+      <div class="step"><b>3</b><div>Confirm. An internet connection is needed.</div></div></article>
+
+    <article class="clause"><h2>Without the game: request by email</h2>
+      <p>If you removed the game or cannot open it, email <a href="mailto:info@balloora.com">info@balloora.com</a> with the subject «Delete Sky Hunter account», giving your callsign and the approximate date you last played. We complete the request within 30 days and confirm by reply.</p></article>
+
+    <article class="clause"><h2>What is deleted</h2>
+      <ul><li>Your anonymous account and all progress saved in the cloud.</li><li>Analytics data linked to your account.</li><li>Your callsign and scores on the leaderboards.</li><li>Data saved on your device (when deleting from inside the game).</li></ul></article>
+
+    <article class="clause"><h2>What may remain</h2>
+      <p>Purchase records the law or the store requires us to keep, and aggregated data that does not identify you.</p></article>
+  </div>
+
+  <div class="links">
+    <a class="pill gold" href="index.html"><span data-l="ar">الرئيسية</span><span data-l="en">Home</span></a>
+    <a class="pill" href="privacy.html"><span data-l="ar">سياسة الخصوصية</span><span data-l="en">Privacy policy</span></a>
+    <a class="pill" href="terms.html"><span data-l="ar">شروط الاستخدام</span><span data-l="en">Terms of use</span></a>
+  </div>
+</main>
+
+<footer class="site">© 2026 Balloora Corporate (Balora Jaraj) · Riyadh, Saudi Arabia</footer>
+
+<script>
+(function(){
+  function setLang(l){
+    document.body.classList.remove('ar','en'); document.body.classList.add(l);
+    document.documentElement.lang=l; document.documentElement.dir=(l==='ar')?'rtl':'ltr';
+    document.querySelectorAll('.lang button').forEach(function(b){
+      var on=b.dataset.k===l; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on);
+    });
+    try{localStorage.setItem('sh-lang',l)}catch(e){}
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.k)})});
+  try{var s=localStorage.getItem('sh-lang'); if(s==='en'||s==='ar') setLang(s);}catch(e){}
+})();
+</script>
+</body>
+</html>
