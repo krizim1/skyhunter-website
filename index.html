@@ -357,8 +357,6 @@ footer.site nav a{display:inline-block;padding:10px 4px;min-height:44px}
   .topnav a{padding:9px 13px;font-size:13.5px}
   .lang{top:calc(10px + env(safe-area-inset-top))}
   .lang button{padding:8px 14px}
-  .hero-copy{bottom:calc(14svh + 40px)}
-  .hero-logo{top:calc(14svh + 20px);width:min(78vw,420px)}
   .cue{display:none}
   section.block{padding-inline:18px}
   h2{font-size:clamp(26px,7.4vw,34px)}
@@ -414,6 +412,22 @@ footer.site nav a{display:inline-block;padding:10px 4px;min-height:44px}
 @media (max-width:760px){.ringbtn.music{top:calc(9px + env(safe-area-inset-top));inset-inline-end:calc(14px + 186px);width:44px;height:44px}.music-hint{inset-inline-end:14px;top:calc(64px + env(safe-area-inset-top))}}
 @media (max-width:359px){.ringbtn.music{inset-inline-end:auto;inset-inline-start:12px}}
 @media (prefers-reduced-motion:reduce){.ringbtn .r-ticks,.ringbtn.music .eq i{animation:none!important}}
+
+/* Hero layout: logo and copy stack in one column, so they never overlap on short or wide screens */
+.stage-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3.5svh,36px);padding:calc(84px + env(safe-area-inset-top)) 20px clamp(48px,9svh,90px)}
+.hero-bg,.hero-shade,.hero-grid{z-index:0}
+.hero-logo,.hero-copy{position:relative;z-index:1;inset:auto;top:auto;bottom:auto;margin:0}
+.hero-logo{width:auto;height:auto;max-width:min(62vw,520px);max-height:min(30svh,236px);object-fit:contain}
+.hero-copy{padding:0;max-width:900px}
+h1.hero-title{font-size:clamp(32px,min(7vw,9svh),76px);margin:12px 0 8px}
+.hero-sub{font-size:clamp(14px,min(2vw,2.4svh),18px)}
+.cue{z-index:1}
+@media (max-height:820px){.cue{display:none}}
+@media (max-width:760px){
+  .stage-inner{padding:calc(74px + env(safe-area-inset-top)) 18px calc(96px + env(safe-area-inset-bottom));justify-content:space-evenly}
+  .hero-logo{max-width:80vw;max-height:26svh}
+}
+@media (max-height:560px){.hero-logo{max-height:22svh}.hero-sub{display:none}}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="قناص السماء | Sky Hunter">
