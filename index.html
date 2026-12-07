@@ -196,6 +196,20 @@ footer.site a{color:var(--text)}
 .gal img{box-shadow:0 30px 80px rgba(0,0,0,.45)}
 .gal figcaption{font-size:15px;color:var(--text)}
 @media (prefers-reduced-motion:reduce){.gal figure{transform:none!important}}
+
+/* animated section navigation */
+.topnav a{position:relative;transition:color .3s ease,background .3s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+.topnav a:hover{transform:translateY(-1px)}
+.topnav a.on{background:linear-gradient(135deg,rgba(115,230,242,.22),rgba(255,199,77,.16));color:var(--gold,#ffc74d);box-shadow:inset 0 0 0 1px rgba(255,199,77,.35)}
+.topnav a.on::after{content:"";position:absolute;inset-inline:12px;bottom:2px;height:2px;border-radius:2px;background:var(--gold,#ffc74d);transform-origin:center;animation:navline .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes navline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.nav-sweep{position:fixed;inset:0;z-index:48;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,rgba(115,230,242,.18),transparent 60%);transition:opacity .25s ease}
+.nav-sweep.run{opacity:1}
+.nav-sweep::after{content:"";position:absolute;inset-inline-start:-40%;top:0;bottom:0;width:40%;background:linear-gradient(90deg,transparent,rgba(115,230,242,.22),transparent);transform:translateX(0);animation:sweep .9s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes sweep{to{transform:translateX(260%)}}
+[dir=rtl] .nav-sweep::after{animation-name:sweepRtl}
+@keyframes sweepRtl{to{transform:translateX(-260%)}}
+@media (prefers-reduced-motion:reduce){.nav-sweep,.nav-sweep::after,.topnav a.on::after{animation:none!important;transition:none!important}}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:title" content="قناص السماء | Sky Hunter">
@@ -634,6 +648,53 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
   window.addEventListener('scroll',req,{passive:true});
   window.addEventListener('resize',req);
   setTimeout(req,600);
+})();
+</script>
+
+<script>
+/* Animated navigation: eased scroll to section, sweep overlay, active link tracking */
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var links = Array.prototype.slice.call(document.querySelectorAll('.topnav a[href^="#"]'));
+  var sweep = document.createElement('div'); sweep.className = 'nav-sweep'; sweep.setAttribute('aria-hidden','true');
+  document.body.appendChild(sweep);
+  var anim = null;
+  function ease(t){ return t<.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2; }
+  function glideTo(y, done){
+    if (anim) cancelAnimationFrame(anim);
+    var start = window.scrollY, dist = y - start, dur = Math.min(1400, 500 + Math.abs(dist)*0.35), t0 = null;
+    function step(ts){
+      if (t0 === null) t0 = ts;
+      var k = Math.min(1, (ts - t0) / dur);
+      window.scrollTo(0, start + dist * ease(k));
+      if (k < 1) anim = requestAnimationFrame(step); else { anim = null; if (done) done(); }
+    }
+    anim = requestAnimationFrame(step);
+  }
+  links.forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href').slice(1), target = document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      var y = target.getBoundingClientRect().top + window.scrollY - 70;
+      if (reduce) { window.scrollTo(0, y); return; }
+      sweep.classList.remove('run'); void sweep.offsetWidth; sweep.classList.add('run');
+      setTimeout(function(){ sweep.classList.remove('run'); }, 950);
+      glideTo(Math.max(0, y));
+      history.replaceState(null, '', '#' + id);
+    });
+  });
+  if ('IntersectionObserver' in window) {
+    var map = {}; links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        links.forEach(function(l){ l.classList.remove('on'); l.removeAttribute('aria-current'); });
+        var l = map[en.target.id]; if (l) { l.classList.add('on'); l.setAttribute('aria-current','true'); }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(map).forEach(function(id){ var el = document.getElementById(id); if (el) io.observe(el); });
+  }
 })();
 </script>
 </body>
