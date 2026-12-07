@@ -170,7 +170,40 @@ footer.site a{color:var(--text)}
 .map img{width:100%;height:auto;border-radius:var(--r-card);border:1px solid var(--glass-line);background:var(--panel)}
 .map figcaption{margin-top:8px;color:var(--dim);font-size:14px}
 .map figcaption b{color:var(--gold);font-weight:800}
+
+/* Top menu */
+.topnav{position:fixed;top:14px;inset-inline-start:14px;z-index:49;display:flex;gap:4px;max-width:calc(100vw - 210px);overflow-x:auto;scrollbar-width:none;background:rgba(8,19,24,.7);border:1px solid var(--glass-line);border-radius:var(--r-pill);padding:4px;backdrop-filter:blur(8px)}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{flex:none;color:var(--text);font-size:13px;font-weight:700;padding:6px 12px;border-radius:var(--r-pill);white-space:nowrap}
+.topnav a:hover,.topnav a:focus-visible{background:rgba(115,230,242,.15);color:var(--cyan)}
+@media (max-width:760px){.topnav{top:auto;bottom:12px;inset-inline-start:50%;transform:translateX(50%);max-width:calc(100vw - 24px)}}
+/* In-game components */
+.comp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:24px}
+.comp{background:var(--panel);border:1px solid var(--glass-line);border-radius:var(--r-card);padding:22px;transition:transform .4s var(--ease),border-color .4s}
+.comp:hover{transform:translateY(-4px);border-color:var(--cyan)}
+.comp img{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 0 12px rgba(115,230,242,.35))}
+.comp h3{margin:14px 0 6px;font-size:19px;color:var(--gold)}
+.comp p{margin:0;color:var(--dim);font-size:15px}
+/* Studio */
+.studio-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:center;background:var(--panel);border:1px solid var(--glass-line);border-radius:var(--r-card);padding:24px}
+.studio-card img{width:100%;height:auto;border-radius:14px;background:var(--bg)}
+.studio-card h2{margin:0 0 8px;font-size:clamp(24px,4vw,34px)}
+.studio-card p{color:var(--dim);margin:0 0 16px}
+@media (max-width:760px){.studio-card{grid-template-columns:1fr}}
+/* Gallery: large screens, scroll-linked motion */
+.gal{align-items:center}
+.gal figure{flex-basis:min(960px,92vw);transition:transform .12s linear,opacity .3s}
+.gal img{box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.gal figcaption{font-size:15px;color:var(--text)}
+@media (prefers-reduced-motion:reduce){.gal figure{transform:none!important}}
 </style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="قناص السماء | Sky Hunter">
+<meta property="og:description" content="Sky Hunter: an Arabic air combat game. Defend the city's sky and intercept missiles before they land.">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Sky Hunter","alternateName":"قناص السماء","genre":"Action","gamePlatform":["iOS","Android"],"inLanguage":["ar","en"],"publisher":{"@type":"Organization","name":"Balloora Corporate","url":"https://balloora.com"},"url":"https://krizim1.github.io/skyhunter-website/"}</script>
 </head>
 <body class="ar">
 
@@ -179,6 +212,15 @@ footer.site a{color:var(--text)}
   <button type="button" data-k="en" aria-pressed="false">English</button>
 </div>
 
+<nav class="topnav" aria-label="Sections">
+  <a href="#campaign"><span data-l="ar">الحملة</span><span data-l="en">Campaign</span></a>
+  <a href="#updates"><span data-l="ar">التحديثات</span><span data-l="en">Updates</span></a>
+  <a href="#gallery"><span data-l="ar">اللقطات</span><span data-l="en">Screens</span></a>
+  <a href="#components"><span data-l="ar">داخل اللعبة</span><span data-l="en">In-game</span></a>
+  <a href="#jets"><span data-l="ar">الطائرات</span><span data-l="en">Jets</span></a>
+  <a href="#studio"><span data-l="ar">الاستوديو</span><span data-l="en">Studio</span></a>
+  <a href="#download"><span data-l="ar">التحميل</span><span data-l="en">Download</span></a>
+</nav>
 <main>
   <!-- 1. HERO: scroll pins the stage, the camera pulls in on the jet and the logo rises -->
   <header class="stage" id="top">
@@ -264,6 +306,17 @@ footer.site a{color:var(--text)}
   </section>
 
   <!-- 3. STATS -->
+  <section class="block comps" id="components">
+    <p class="eyebrow reveal"><span data-l="ar">داخل اللعبة</span><span data-l="en">Inside the game</span></p>
+    <h2 class="reveal"><span data-l="ar">كل ما تحتاجه <em>للمعركة</em></span><span data-l="en">Everything you need <em>for battle</em></span></h2>
+    <div class="comp-grid">
+      <article class="comp reveal"><img src="assets/ui/ic_jet.png" alt="" width="64" height="64"><h3><span data-l="ar">20 طائرة مختلفة</span><span data-l="en">20 different jets</span></h3><p><span data-l="ar">تصاميم متنوعة، واختر الطائرة التي تناسب أسلوبك.</span><span data-l="en">Distinct designs. Pick the jet that suits your style.</span></p></article>
+      <article class="comp reveal"><img src="assets/ui/ic_target.png" alt="" width="64" height="64"><h3><span data-l="ar">اعترض قبل أن تصل</span><span data-l="en">Intercept before impact</span></h3><p><span data-l="ar">صواريخ ومسيّرات تهاجم المدينة، وأنت خط الدفاع الأول.</span><span data-l="en">Missiles and drones target the city. You are the first line of defense.</span></p></article>
+      <article class="comp reveal"><img src="assets/ui/ic_trophy.png" alt="" width="64" height="64"><h3><span data-l="ar">عمليات وعقود</span><span data-l="en">Operations and contracts</span></h3><p><span data-l="ar">عمليات يومية وعقود ومكافآت متتالية.</span><span data-l="en">Daily operations, contracts and reward streaks.</span></p></article>
+      <article class="comp reveal"><img src="assets/ui/bn_gem.png" alt="" width="64" height="64"><h3><span data-l="ar">عملات وجواهر</span><span data-l="en">Coins and gems</span></h3><p><span data-l="ar">تكسبها باللعب، وإعلانات المكافأة الاختيارية تمنحك المزيد.</span><span data-l="en">Earn them in play. Optional rewarded ads give you more.</span></p></article>
+    </div>
+  </section>
+
   <section class="block" id="stats" style="padding-top:0">
     <div class="stats">
       <div class="stat reveal"><b>20</b><span><span data-l="ar">طائرة مقاتلة</span><span data-l="en">fighter jets</span></span></div>
@@ -363,6 +416,18 @@ footer.site a{color:var(--text)}
   </section>
 
   <!-- 7. DOWNLOAD -->
+  <section class="block studio" id="studio">
+    <p class="eyebrow reveal"><span data-l="ar">الاستوديو</span><span data-l="en">The studio</span></p>
+    <div class="studio-card reveal">
+      <img src="assets/ui/balloora-studio.png" alt="Balloora Game Studio" width="1024" height="512">
+      <div>
+        <h2>Balloora Game Studio</h2>
+        <p><span data-l="ar">قناص السماء من تطوير استوديو Balloora Game Studio، وتنشره بلورة كوربوريت من الرياض.</span><span data-l="en">Sky Hunter is developed by Balloora Game Studio and published by Balloora Corporate, from Riyadh.</span></p>
+        <a class="btn ghost" href="https://balloora.com" rel="noopener"><span data-l="ar">balloora.com</span><span data-l="en">balloora.com</span></a>
+      </div>
+    </div>
+  </section>
+
   <section class="block get" id="download">
     <p class="eyebrow reveal" style="text-align:center"><span data-l="ar">حمّل الآن</span><span data-l="en">Download</span></p>
     <h2 class="reveal" style="text-align:center"><span data-l="ar">السماء <em>تنتظرك</em></span><span data-l="en">The sky <em>is waiting</em></span></h2>
@@ -548,6 +613,27 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ visible=e.isIntersecting; if(visible && !current && first){ show(jets[0],first); } }); },{threshold:.1});
   io.observe(stage);
   renderer.setAnimationLoop(function(){ if(!visible) return; controls.update(); renderer.render(scene,cam); });
+})();
+</script>
+<script>
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var gal=document.getElementById('gal'); if(!gal) return;
+  var ticking=false;
+  function update(){
+    ticking=false;
+    var box=gal.getBoundingClientRect(), mid=box.left+box.width/2, half=box.width/2||1;
+    gal.querySelectorAll('figure').forEach(function(f){
+      var r=f.getBoundingClientRect(), c=r.left+r.width/2, d=Math.min(Math.abs(c-mid)/half,1);
+      f.style.transform='translateY('+(d*28).toFixed(1)+'px) scale('+(1-d*0.06).toFixed(3)+')';
+      f.style.opacity=(1-d*0.35).toFixed(3);
+    });
+  }
+  function req(){ if(!ticking){ticking=true; requestAnimationFrame(update);} }
+  gal.addEventListener('scroll',req,{passive:true});
+  window.addEventListener('scroll',req,{passive:true});
+  window.addEventListener('resize',req);
+  setTimeout(req,600);
 })();
 </script>
 </body>
