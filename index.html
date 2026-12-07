@@ -324,6 +324,17 @@ footer.site .socials{margin:0}
 .wx li{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;color:var(--text);background:rgba(115,230,242,.08);border:1px solid rgba(115,230,242,.2);border-radius:var(--r-pill);padding:4px 8px}
 .wx li i{font-style:normal}
 @media (hover:none){.s-hint{opacity:.85;transform:none}}
+
+/* Generated artwork */
+.art-band{position:relative;margin:28px 0 6px;border-radius:var(--r-card);overflow:hidden;border:1px solid rgba(115,230,242,.2);aspect-ratio:21/9;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.art-band .art-img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;will-change:transform}
+.art-band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,19,24,.05) 40%,rgba(8,19,24,.55)),linear-gradient(180deg,transparent 65%,rgba(8,19,24,.7))}
+.art-band figcaption{position:absolute;z-index:1;bottom:14px;inset-inline-start:18px;font-size:13px;font-weight:700;color:var(--text);background:rgba(8,19,24,.55);border:1px solid var(--glass-line);border-radius:var(--r-pill);padding:5px 12px;backdrop-filter:blur(6px)}
+@media (max-width:760px){.art-band{aspect-ratio:16/10}}
+.reel-sticky{isolation:isolate}
+.hangar-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.55;transform:scale(1.08);will-change:transform}
+.hangar-shade{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 40%,rgba(8,19,24,.15),rgba(8,19,24,.85) 75%),linear-gradient(180deg,var(--bg) 0%,transparent 18%,transparent 82%,var(--bg) 100%)}
+.reel .card{backdrop-filter:blur(6px);background:linear-gradient(180deg,rgba(13,31,38,.82),rgba(10,26,32,.88))}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="قناص السماء | Sky Hunter">
@@ -491,6 +502,10 @@ footer.site .socials{margin:0}
     <p class="eyebrow reveal"><span data-l="ar">الاعتراض</span><span data-l="en">Intercept</span></p>
     <h2 class="reveal"><span data-l="ar">تهديدات <em>تتحرك بسرعة</em></span><span data-l="en">Threats that <em>move fast</em></span></h2>
     <p class="lead reveal"><span data-l="ar">كل تهديد يحتاج أسلوباً مختلفاً. اعرف عدوّك قبل أن يصل إلى المدينة.</span><span data-l="en">Every threat needs a different approach. Know your enemy before it reaches the city.</span></p>
+    <figure class="art-band reveal" aria-hidden="true">
+      <img class="art-img" src="assets/art/intercept-960.webp" srcset="assets/art/intercept-960.webp 960w, assets/art/intercept.webp 1920w" sizes="(max-width:1100px) 100vw, 1080px" alt="" loading="lazy" decoding="async" width="1920" height="1081">
+      <figcaption><span data-l="ar">اعتراض فوق سُهيل عند الغروب</span><span data-l="en">Intercept over Suhail at sunset</span></figcaption>
+    </figure>
     <div class="threat-wrap">
       <div class="radar reveal" aria-hidden="true">
         <svg viewBox="0 0 200 200">
@@ -558,7 +573,7 @@ footer.site .socials{margin:0}
   <!-- 5. HANGAR: the scroll moves a horizontal reel of upgrade cards -->
   <section id="hangar" aria-label="Hangar">
     <div class="reel-wrap" id="reelWrap">
-      <div class="reel-sticky">
+      <div class="reel-sticky"><img class="hangar-bg" src="assets/art/hangar-960.webp" srcset="assets/art/hangar-960.webp 960w, assets/art/hangar.webp 1920w" sizes="100vw" alt="" aria-hidden="true" loading="lazy" decoding="async"><div class="hangar-shade" aria-hidden="true"></div>
         <div class="reel-head">
           <p class="eyebrow"><span data-l="ar">الحظيرة</span><span data-l="en">Hangar</span></p>
           <h2><span data-l="ar">طائرتك، <em>بتصميمك</em></span><span data-l="en">Your jet, <em>your way</em></span></h2>
@@ -964,6 +979,19 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     if(act==='weather') s.addEventListener('click',function(){ s.setAttribute('aria-expanded', s.getAttribute('aria-expanded')==='true'?'false':'true'); });
     if(act==='lang') s.addEventListener('click',function(){ var to=document.body.classList.contains('en')?'ar':'en'; var btn=document.querySelector('.lang button[data-k="'+to+'"]'); if(btn) btn.click(); });
   });
+})();
+</script>
+
+<script>
+/* Parallax on the generated artwork */
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var a=document.querySelector('.art-band .art-img'), band=a&&a.parentNode, h=document.querySelector('.hangar-bg'), wrap=document.getElementById('reelWrap'), t=false;
+  function up(){ t=false; var vh=innerHeight;
+    if(a){ var r=band.getBoundingClientRect(), p=Math.max(-1,Math.min(1,(r.top+r.height/2-vh/2)/vh)); a.style.transform='translateY('+(p*-6).toFixed(2)+'%)'; }
+    if(h&&wrap){ var w=wrap.getBoundingClientRect(), q=Math.max(0,Math.min(1,-w.top/Math.max(1,w.height-vh))); h.style.transform='scale('+(1.08+0.08*q).toFixed(3)+') translateX('+((q-.5)*-3).toFixed(2)+'%)'; }
+  }
+  addEventListener('scroll',function(){ if(!t){t=true;requestAnimationFrame(up)} },{passive:true}); addEventListener('resize',up); up();
 })();
 </script>
 </body>
