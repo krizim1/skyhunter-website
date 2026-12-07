@@ -3,9 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>قناص السماء | Sky Hunter</title>
-<meta name="description" content="قناص السماء لعبة طيران حربي مدعومة باللغة العربية. دافع عن سماء المدينة واعترض الصواريخ قبل أن تصل.">
+<title>قناص السماء | Sky Hunter: لعبة طيران حربي تدعم العربية</title>
+<meta name="description" content="قناص السماء (Sky Hunter: Air Defense) لعبة طيران حربي مجانية تدعم اللغة العربية على iPhone وأندرويد. اختر من 20 طائرة، ودافع عن سُهيل ولوسيان ولازوريا، واعترض الصواريخ والمسيّرات قبل أن تصل المدينة.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1">
+<link rel="canonical" href="https://skyhunter.balloora.com/">
+<link rel="alternate" hreflang="ar" href="https://skyhunter.balloora.com/">
+<link rel="alternate" hreflang="en" href="https://skyhunter.balloora.com/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://skyhunter.balloora.com/">
 <meta name="theme-color" content="#081318">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="Balloora Game Studio">
+<meta name="apple-itunes-app" content="app-id=6837756530">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="assets/brand/store/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" as="image" href="assets/brand/hero.webp" fetchpriority="high">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,11 +51,11 @@ body.ar [data-l=en],body.en [data-l=ar]{display:none}
 /* Hero: pinned scroll stage */
 .stage{position:relative;height:280vh}
 .stage-inner{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.hero-bg{position:absolute;inset:-6%;background:url(assets/brand/hero.jpg) center/cover no-repeat;transform:scale(1.18);will-change:transform;filter:saturate(1.05)}
+.hero-bg{position:absolute;inset:-6%;background:url(assets/brand/hero.webp) center/cover no-repeat;transform:scale(1.18);will-change:transform;filter:saturate(1.05)}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,19,24,.35) 0%,rgba(8,19,24,.2) 40%,rgba(8,19,24,.95) 100%)}
 .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(115,230,242,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(115,230,242,.06) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
-.hero-logo{position:absolute;inset-inline:0;top:12svh;margin:auto;width:min(62vw,520px);opacity:.25;transform:translateY(24px) scale(.96);will-change:transform,opacity}
-.hero-copy{position:absolute;inset-inline:0;bottom:12svh;padding:0 24px;text-align:center;opacity:.2;transform:translateY(30px)}
+.hero-logo{position:absolute;inset-inline:0;top:12svh;margin:auto;width:min(62vw,520px);opacity:.55;transform:translateY(24px) scale(.96);will-change:transform,opacity}
+.hero-copy{position:absolute;inset-inline:0;bottom:12svh;padding:0 24px;text-align:center;opacity:.5;transform:translateY(30px)}
 .kicker{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(115,230,242,.35);background:rgba(13,31,38,.6);color:var(--cyan);border-radius:var(--r-pill);padding:6px 14px;font-size:13px;font-weight:700;letter-spacing:.02em}
 .kicker i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:pulse 1.8s infinite}
 @keyframes pulse{50%{opacity:.35}}
@@ -58,8 +72,8 @@ section.block{position:relative;padding:clamp(72px,12vw,140px) 22px;max-width:10
 h2{font-weight:800;font-size:clamp(28px,4.4vw,48px);line-height:1.15;margin:0 0 14px}
 h2 em{font-style:normal;color:var(--gold)}
 .lead{color:var(--dim);max-width:640px;font-size:clamp(15px,1.8vw,17px);margin:0}
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.reveal.in{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
 
 /* Route: scroll draws the campaign path */
 .route-wrap{position:relative}
@@ -205,21 +219,62 @@ footer.site a{color:var(--text)}
 @keyframes navline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .nav-sweep{position:fixed;inset:0;z-index:48;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,rgba(115,230,242,.18),transparent 60%);transition:opacity .25s ease}
 .nav-sweep.run{opacity:1}
-.nav-sweep::after{content:"";position:absolute;inset-inline-start:-40%;top:0;bottom:0;width:40%;background:linear-gradient(90deg,transparent,rgba(115,230,242,.22),transparent);transform:translateX(0);animation:sweep .9s cubic-bezier(.6,0,.2,1) forwards}
+.nav-sweep::after{content:"";position:absolute;inset-inline-start:-40%;top:0;bottom:0;width:40%;background:linear-gradient(90deg,transparent,rgba(115,230,242,.22),transparent)}
+.nav-sweep.run::after{animation:sweep .9s cubic-bezier(.6,0,.2,1) forwards}
 @keyframes sweep{to{transform:translateX(260%)}}
-[dir=rtl] .nav-sweep::after{animation-name:sweepRtl}
+[dir=rtl] .nav-sweep.run::after{animation-name:sweepRtl}
 @keyframes sweepRtl{to{transform:translateX(-260%)}}
 @media (prefers-reduced-motion:reduce){.nav-sweep,.nav-sweep::after,.topnav a.on::after{animation:none!important;transition:none!important}}
+
+/* Skip link */
+.skip{position:fixed;top:-60px;inset-inline-start:14px;z-index:60;background:var(--gold);color:var(--gold-ink);font-weight:800;padding:10px 16px;border-radius:var(--r-pill);transition:top .2s}
+.skip:focus{top:14px}
+/* Trailer: real gameplay, frame grows to full width as it reaches the centre */
+.trailer{padding:clamp(56px,9vw,110px) 0 clamp(40px,6vw,70px);position:relative}
+.trailer-head{max-width:1080px;margin:0 auto;padding:0 22px 26px}
+.trailer-frame{position:relative;width:min(1280px,calc(100vw - 24px),calc(82svh * 1.42));aspect-ratio:1280/900;margin:0 auto;border-radius:28px;overflow:hidden;background:var(--panel) center/cover no-repeat;border:1px solid rgba(115,230,242,.25);box-shadow:0 40px 120px rgba(0,0,0,.55),0 0 60px rgba(27,135,151,.18);transform:scale(.86);transform-origin:50% 0;will-change:transform}
+.trailer-frame video{width:100%;height:100%;object-fit:cover;display:block}
+.trailer-frame::before,.trailer-frame::after{content:"";position:absolute;width:44px;height:44px;border:2px solid var(--cyan);z-index:2;pointer-events:none;opacity:.8}
+.trailer-frame::before{top:16px;inset-inline-start:16px;border-inline-end:0;border-bottom:0;border-start-start-radius:12px}
+.trailer-frame::after{bottom:16px;inset-inline-end:16px;border-inline-start:0;border-top:0;border-end-end-radius:12px}
+.trailer-shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(8,19,24,.75));pointer-events:none}
+.trailer-tag{position:absolute;bottom:18px;inset-inline-start:22px;z-index:2;display:inline-flex;align-items:center;gap:8px;color:var(--text);font-size:13px;font-weight:700;background:rgba(8,19,24,.6);border:1px solid var(--glass-line);border-radius:var(--r-pill);padding:6px 12px;backdrop-filter:blur(6px)}
+.trailer-tag i{width:8px;height:8px;border-radius:50%;background:var(--danger);box-shadow:0 0 10px var(--danger);animation:pulse 1.4s infinite}
+.trailer-toggle{position:absolute;top:18px;inset-inline-end:22px;z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid rgba(115,230,242,.5);background:rgba(8,19,24,.6);color:var(--cyan);cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px)}
+.trailer-toggle svg{width:18px;height:18px;fill:currentColor}
+.trailer-toggle .i-play{display:none}.trailer-toggle[aria-pressed=true] .i-play{display:block}.trailer-toggle[aria-pressed=true] .i-pause{display:none}
+@media (max-width:760px){.trailer-frame{border-radius:18px;aspect-ratio:1280/900}}
+@media (prefers-reduced-motion:reduce){.trailer-frame{transform:none!important}.trailer-tag i{animation:none}}
+/* Social links */
+.socials{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.socials a{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(115,230,242,.3);border-radius:var(--r-pill);padding:7px 14px;color:var(--text);font-size:13px;font-weight:700;background:rgba(8,19,24,.4);transition:border-color .3s,color .3s,transform .3s var(--ease)}
+.socials a:hover,.socials a:focus-visible{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.socials svg{width:16px;height:16px;fill:currentColor;flex:none}
+.socials small{color:var(--dim);font-weight:600;font-size:12px;direction:ltr}
+footer.site .socials{margin:0}
+.store-badge{display:inline-block;transition:transform .25s var(--ease),filter .25s}
+.store-badge:hover{transform:translateY(-3px);filter:drop-shadow(0 10px 24px rgba(115,230,242,.25))}
 </style>
 <meta property="og:type" content="website">
-<meta property="og:title" content="قناص السماء | Sky Hunter">
-<meta property="og:description" content="Sky Hunter: an Arabic air combat game. Defend the city's sky and intercept missiles before they land.">
+<meta property="og:site_name" content="قناص السماء | Sky Hunter">
+<meta property="og:url" content="https://skyhunter.balloora.com/">
+<meta property="og:title" content="قناص السماء | Sky Hunter: لعبة طيران حربي تدعم العربية">
+<meta property="og:description" content="لعبة طيران حربي مجانية تدعم اللغة العربية. 20 طائرة، وثلاث مدن، ومعارك جوية لاعتراض الصواريخ والمسيّرات. متوفرة على App Store وGoogle Play.">
+<meta property="og:image" content="https://skyhunter.balloora.com/assets/brand/og-ar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="شعار قناص السماء فوق مدينة ليلية وطائرة مقاتلة">
 <meta property="og:locale" content="ar_SA">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Sky Hunter","alternateName":"قناص السماء","genre":"Action","gamePlatform":["iOS","Android"],"inLanguage":["ar","en"],"publisher":{"@type":"Organization","name":"Balloora Corporate","url":"https://balloora.com"},"url":"https://krizim1.github.io/skyhunter-website/"}</script>
+<meta name="twitter:site" content="@balloora_">
+<meta name="twitter:title" content="قناص السماء | Sky Hunter: لعبة طيران حربي تدعم العربية">
+<meta name="twitter:description" content="لعبة طيران حربي مجانية تدعم اللغة العربية. متوفرة على App Store وGoogle Play.">
+<meta name="twitter:image" content="https://skyhunter.balloora.com/assets/brand/og-ar.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://skyhunter.balloora.com/#org","name":"Balloora Corporate","alternateName":["Balloora Game Studio","بلورة"],"url":"https://balloora.com","logo":"https://skyhunter.balloora.com/assets/brand/store/icon-512.png","email":"info@balloora.com","sameAs":["https://www.instagram.com/balloora_/","https://x.com/balloora_","https://www.tiktok.com/@balloora_","https://www.linkedin.com/company/balloora"]},{"@type":"WebSite","@id":"https://skyhunter.balloora.com/#site","url":"https://skyhunter.balloora.com/","name":"قناص السماء | Sky Hunter","inLanguage":["ar","en"],"publisher":{"@id":"https://skyhunter.balloora.com/#org"}},{"@type":["VideoGame","MobileApplication"],"@id":"https://skyhunter.balloora.com/#game","name":"Sky Hunter: Air Defense","alternateName":["قناص السماء","Sky Hunter"],"description":"Free air combat game with Arabic language support. Choose from 20 jets, defend three cities and intercept missiles and drones before they reach the city.","url":"https://skyhunter.balloora.com/","image":"https://skyhunter.balloora.com/assets/brand/og-en.jpg","applicationCategory":"GameApplication","applicationSubCategory":"Action","genre":["Action","Flight","Air combat"],"operatingSystem":"iOS, Android","gamePlatform":["iOS","Android"],"inLanguage":["ar","en"],"playMode":["SinglePlayer","MultiPlayer"],"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":4},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","category":"free"},"installUrl":"https://apps.apple.com/us/app/sky-hunter-air-defense/id6837756530","downloadUrl":["https://apps.apple.com/us/app/sky-hunter-air-defense/id6837756530","https://play.google.com/store/apps/details?id=com.balloora.skyhunter"],"sameAs":["https://apps.apple.com/us/app/sky-hunter-air-defense/id6837756530","https://play.google.com/store/apps/details?id=com.balloora.skyhunter"],"publisher":{"@id":"https://skyhunter.balloora.com/#org"},"author":{"@id":"https://skyhunter.balloora.com/#org"},"screenshot":["https://skyhunter.balloora.com/assets/gameplay/01_dawn_02.jpg","https://skyhunter.balloora.com/assets/gameplay/02_naval_02.jpg","https://skyhunter.balloora.com/assets/gameplay/03_lucienne_00.jpg","https://skyhunter.balloora.com/assets/gameplay/08_sunset_06.jpg"],"trailer":{"@type":"VideoObject","name":"Sky Hunter gameplay","description":"Real gameplay captured on iPhone: take-off, dogfights above the clouds and a city flyover.","thumbnailUrl":"https://skyhunter.balloora.com/assets/video/gameplay-poster.jpg","contentUrl":"https://skyhunter.balloora.com/assets/video/gameplay-1280.mp4","uploadDate":"2026-12-07","duration":"PT32S"}}]}</script>
 </head>
 <body class="ar">
+<a class="skip" href="#main"><span data-l="ar">تخطَّ إلى المحتوى</span><span data-l="en">Skip to content</span></a>
 
 <div class="lang" role="group" aria-label="Language">
   <button type="button" data-k="ar" class="on" aria-pressed="true">العربية</button>
@@ -227,6 +282,7 @@ footer.site a{color:var(--text)}
 </div>
 
 <nav class="topnav" aria-label="Sections">
+  <a href="#trailer"><span data-l="ar">شاهد</span><span data-l="en">Watch</span></a>
   <a href="#campaign"><span data-l="ar">الحملة</span><span data-l="en">Campaign</span></a>
   <a href="#updates"><span data-l="ar">التحديثات</span><span data-l="en">Updates</span></a>
   <a href="#gallery"><span data-l="ar">اللقطات</span><span data-l="en">Screens</span></a>
@@ -235,14 +291,14 @@ footer.site a{color:var(--text)}
   <a href="#studio"><span data-l="ar">الاستوديو</span><span data-l="en">Studio</span></a>
   <a href="#download"><span data-l="ar">التحميل</span><span data-l="en">Download</span></a>
 </nav>
-<main>
+<main id="main">
   <!-- 1. HERO: scroll pins the stage, the camera pulls in on the jet and the logo rises -->
   <header class="stage" id="top">
     <div class="stage-inner">
       <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-grid" aria-hidden="true"></div>
-      <img class="hero-logo" id="heroLogo" src="assets/brand/logo.png" alt="قناص السماء | Sky Hunter">
+      <img class="hero-logo" id="heroLogo" src="assets/brand/logo.webp" alt="قناص السماء | Sky Hunter" width="1040" height="474" fetchpriority="high">
       <div class="hero-copy" id="heroCopy">
         <span class="kicker"><i></i><span data-l="ar">المدينة تحت الهجوم</span><span data-l="en">The city is under attack</span></span>
         <h1 class="hero-title">
@@ -259,15 +315,35 @@ footer.site a{color:var(--text)}
   </header>
 
   <!-- 2. CAMPAIGN ROUTE: scroll draws the path from city to city -->
+  <!-- 1b. TRAILER: real gameplay captured on iPhone -->
+  <section class="trailer" id="trailer" aria-labelledby="trailerTitle">
+    <div class="trailer-head">
+      <p class="eyebrow reveal"><span data-l="ar">لقطات حقيقية من اللعب</span><span data-l="en">Real gameplay</span></p>
+      <h2 class="reveal" id="trailerTitle"><span data-l="ar">من المدرج <em>إلى قلب المعركة</em></span><span data-l="en">From the runway <em>to the heart of battle</em></span></h2>
+    </div>
+    <div class="trailer-frame" id="trailerFrame" style="background-image:url(assets/video/gameplay-poster.webp)">
+      <video id="trailerVideo" muted loop playsinline preload="none" poster="assets/video/gameplay-poster.webp" aria-label="لقطات لعب حقيقية من قناص السماء / Sky Hunter gameplay">
+        <source src="assets/video/gameplay-720.mp4" type="video/mp4" media="(max-width: 760px)">
+        <source src="assets/video/gameplay-1280.mp4" type="video/mp4">
+      </video>
+      <div class="trailer-shade" aria-hidden="true"></div>
+      <button type="button" class="trailer-toggle" id="trailerToggle" aria-pressed="false" aria-label="إيقاف الفيديو مؤقتاً / Pause video">
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <span class="trailer-tag"><i aria-hidden="true"></i><span data-l="ar">من اللعبة على iPhone</span><span data-l="en">Captured in-game on iPhone</span></span>
+    </div>
+  </section>
+
   <section class="block" id="campaign">
     <p class="eyebrow reveal"><span data-l="ar">الحملة</span><span data-l="en">Campaign</span></p>
     <h2 class="reveal"><span data-l="ar">ثلاث مدن. <em>معركة واحدة.</em></span><span data-l="en">Three cities. <em>One battle.</em></span></h2>
     <p class="lead reveal"><span data-l="ar">ابدأ من سُهيل، وافتح لوسيان بعد أول فصولها، ثم لازوريا. كل مدينة تحمل مهامها وتحدياتها الخاصة.</span><span data-l="en">Start in Suhail, unlock Lucienne after its first chapter, then Lazuria. Every city brings its own missions and challenges.</span></p>
 
     <div class="maps" aria-label="Maps / الخرائط">
-      <figure class="map reveal"><img src="assets/maps/suhail.jpg" alt="سُهيل" loading="lazy" width="1920" height="1080"><figcaption><b><span data-l="ar">سُهيل</span><span data-l="en">Suhail</span></b> <span data-l="ar">مدينة صحراوية عند الغروب.</span><span data-l="en">A desert city at golden hour.</span></figcaption></figure>
-      <figure class="map reveal"><img src="assets/maps/lucienne.jpg" alt="لوسيان" loading="lazy" width="1920" height="1080"><figcaption><b><span data-l="ar">لوسيان</span><span data-l="en">Lucienne</span></b> <span data-l="ar">وادٍ أخضر بنهر وتلال.</span><span data-l="en">A green valley with a river and hills.</span></figcaption></figure>
-      <figure class="map reveal"><img src="assets/maps/lazuria.jpg" alt="لازوريا" loading="lazy" width="1920" height="1080"><figcaption><b><span data-l="ar">لازوريا</span><span data-l="en">Lazuria</span></b> <span data-l="ar">مدينة ساحلية على المتوسط.</span><span data-l="en">A Mediterranean coastal city.</span></figcaption></figure>
+      <figure class="map reveal"><img src="assets/maps/suhail-960.webp" srcset="assets/maps/suhail-960.webp 960w, assets/maps/suhail.webp 1920w" sizes="(max-width:820px) 92vw, 340px" alt="سُهيل" loading="lazy" decoding="async" width="1920" height="1080"><figcaption><b><span data-l="ar">سُهيل</span><span data-l="en">Suhail</span></b> <span data-l="ar">مدينة صحراوية عند الغروب.</span><span data-l="en">A desert city at golden hour.</span></figcaption></figure>
+      <figure class="map reveal"><img src="assets/maps/lucienne-960.webp" srcset="assets/maps/lucienne-960.webp 960w, assets/maps/lucienne.webp 1920w" sizes="(max-width:820px) 92vw, 340px" alt="لوسيان" loading="lazy" decoding="async" width="1920" height="1080"><figcaption><b><span data-l="ar">لوسيان</span><span data-l="en">Lucienne</span></b> <span data-l="ar">وادٍ أخضر بنهر وتلال.</span><span data-l="en">A green valley with a river and hills.</span></figcaption></figure>
+      <figure class="map reveal"><img src="assets/maps/lazuria-960.webp" srcset="assets/maps/lazuria-960.webp 960w, assets/maps/lazuria.webp 1920w" sizes="(max-width:820px) 92vw, 340px" alt="لازوريا" loading="lazy" decoding="async" width="1920" height="1080"><figcaption><b><span data-l="ar">لازوريا</span><span data-l="en">Lazuria</span></b> <span data-l="ar">مدينة ساحلية على المتوسط.</span><span data-l="en">A Mediterranean coastal city.</span></figcaption></figure>
     </div>
 
     <div class="route-wrap" id="routeWrap">
@@ -401,7 +477,7 @@ footer.site a{color:var(--text)}
       <div class="jet-stage" id="jetStage"><p class="jet-msg" id="jetMsg">…</p></div>
       <div class="jet-list" id="jetList" role="tablist" aria-label="Jets / الطائرات"></div>
     </div>
-    <p class="jet-note"><span data-l="ar">الطائرات معروضة بتفاصيلها الحالية في اللعبة. الأسماء مؤقتة وتُحدَّث من data/site.json.</span><span data-l="en">Jets are shown as currently built in the game. Names are placeholders, updated from data/site.json.</span></p>
+    <p class="jet-note"><span data-l="ar">النماذج والأسماء مأخوذة مباشرة من حظيرة الطائرات داخل اللعبة.</span><span data-l="en">Models and names come straight from the in-game hangar.</span></p>
   </section>
 
   <!-- 6. SQUAD + REWARDS -->
@@ -437,6 +513,8 @@ footer.site a{color:var(--text)}
       <div>
         <h2>Balloora Game Studio</h2>
         <p><span data-l="ar">شغف بالطيران وروح المعركة. قناص السماء لعبة طيران حربي تدعم اللغة العربية وتضعك في قلب المواجهة الجوية.</span><span data-l="en">Passion for flight and the spirit of battle. Sky Hunter is a combat flight game with Arabic language support that puts you at the heart of aerial combat.</span></p>
+        <p class="eyebrow" style="margin:0 0 8px"><span data-l="ar">تابع بلورة</span><span data-l="en">Follow Balloora</span></p>
+        <div class="socials" aria-label="Balloora social media"><a href="https://www.instagram.com/balloora_/" target="_blank" rel="noopener me"><span data-l="ar">إنستغرام</span><span data-l="en">Instagram</span> <small>@balloora_</small></a><a href="https://x.com/balloora_" target="_blank" rel="noopener me"><span data-l="ar">إكس</span><span data-l="en">X</span> <small>@balloora_</small></a><a href="https://www.tiktok.com/@balloora_" target="_blank" rel="noopener me"><span data-l="ar">تيك توك</span><span data-l="en">TikTok</span> <small>@balloora_</small></a><a href="https://www.linkedin.com/company/balloora" target="_blank" rel="noopener me"><span data-l="ar">لينكدإن</span><span data-l="en">LinkedIn</span> <small>Balloora</small></a></div>
         <a class="btn ghost" href="https://balloora.com" rel="noopener"><span data-l="ar">balloora.com</span><span data-l="en">balloora.com</span></a>
       </div>
     </div>
@@ -447,7 +525,7 @@ footer.site a{color:var(--text)}
     <h2 class="reveal" style="text-align:center"><span data-l="ar">حان وقت <em>الإقلاع</em></span><span data-l="en">It&rsquo;s time to <em>take off</em></span></h2>
     <p class="lead reveal" style="margin:0 auto;text-align:center"><span data-l="ar">حمّل قناص السماء مجاناً. السماء بانتظارك.</span><span data-l="en">Download Sky Hunter for free. The sky awaits.</span></p>
     <p class="fine reveal"><span data-l="ar">متوفرة لأجهزة Apple عبر App Store، ولأجهزة أندرويد عبر Google Play. اللعبة مجانية، وتتضمن مشتريات داخلية اختيارية وإعلانات.</span><span data-l="en">Available for Apple devices on the App Store, and for Android on Google Play. Free to play, with optional in-app purchases and ads.</span></p>
-    <img class="store-icon reveal" src="assets/brand/store/icon-512.png" alt="أيقونة قناص السماء | Sky Hunter icon" width="112" height="112">
+    <img class="store-icon reveal" src="assets/brand/store/icon-224.webp" alt="أيقونة قناص السماء | Sky Hunter icon" width="112" height="112" loading="lazy">
     <div class="btns reveal" id="storeBtns">
       <a class="store-badge" data-link="appstore" href="#" rel="noopener" aria-label="App Store"><img src="assets/badges/app-store.png" alt="Download on the App Store" width="795" height="231" style="height:64px;width:auto"></a>
       <a class="store-badge" data-link="googleplay" href="#" rel="noopener" aria-label="Google Play"><img src="assets/badges/google-play.png" alt="Get it on Google Play" width="795" height="231" style="height:64px;width:auto"></a>
@@ -460,7 +538,7 @@ footer.site a{color:var(--text)}
 <footer class="site">
   <div class="row">
     <div>
-      <img src="assets/brand/logo.png" alt="" width="120" style="height:auto;margin-bottom:8px;opacity:.9">
+      <img src="assets/brand/logo.webp" alt="" width="120" height="55" loading="lazy" style="height:auto;margin-bottom:8px;opacity:.9">
       <div><span data-l="ar">© 2026 بلورة كوربوريت · الرياض، المملكة العربية السعودية</span><span data-l="en">© 2026 Balloora Corporate · Riyadh, Saudi Arabia</span></div>
     </div>
     <nav aria-label="Legal">
@@ -469,6 +547,9 @@ footer.site a{color:var(--text)}
       <a href="delete-account.html"><span data-l="ar">حذف الحساب</span><span data-l="en">Delete account</span></a>
       <a href="https://balloora.com" rel="noopener">balloora.com</a>
     </nav>
+  </div>
+  <div class="row" style="margin-top:18px">
+    <div class="socials" aria-label="Balloora social media"><a href="https://www.instagram.com/balloora_/" target="_blank" rel="noopener me"><span data-l="ar">إنستغرام</span><span data-l="en">Instagram</span> <small>@balloora_</small></a><a href="https://x.com/balloora_" target="_blank" rel="noopener me"><span data-l="ar">إكس</span><span data-l="en">X</span> <small>@balloora_</small></a><a href="https://www.tiktok.com/@balloora_" target="_blank" rel="noopener me"><span data-l="ar">تيك توك</span><span data-l="en">TikTok</span> <small>@balloora_</small></a><a href="https://www.linkedin.com/company/balloora" target="_blank" rel="noopener me"><span data-l="ar">لينكدإن</span><span data-l="en">LinkedIn</span> <small>Balloora</small></a></div>
   </div>
 </footer>
 
@@ -485,9 +566,12 @@ footer.site a{color:var(--text)}
       var on=b.dataset.k===l; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on);
     });
     try{localStorage.setItem('sh-lang',l)}catch(e){}
+    var T={ar:['قناص السماء | Sky Hunter: لعبة طيران حربي تدعم العربية','قناص السماء (Sky Hunter: Air Defense) لعبة طيران حربي مجانية تدعم اللغة العربية على iPhone وأندرويد. اختر من 20 طائرة، ودافع عن سُهيل ولوسيان ولازوريا، واعترض الصواريخ والمسيّرات قبل أن تصل المدينة.'],en:['Sky Hunter: Air Defense | Air combat game with Arabic support','Sky Hunter (قناص السماء) is a free air combat game with Arabic language support for iPhone and Android. Choose from 20 jets, defend Suhail, Lucienne and Lazuria, and intercept missiles and drones before they reach the city.']};
+    document.title=T[l][0]; var md=document.querySelector('meta[name=description]'); if(md) md.setAttribute('content',T[l][1]);
+    try{ var u=new URL(location.href); if(l==='en') u.searchParams.set('lang','en'); else u.searchParams.delete('lang'); history.replaceState(null,'',u.pathname+u.search+u.hash); }catch(e){}
   }
   document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.k)})});
-  try{ var s=localStorage.getItem('sh-lang'); if(s==='en'||s==='ar') setLang(s); }catch(e){}
+  try{ var q=new URLSearchParams(location.search).get('lang'); var s=(q==='en'||q==='ar')?q:localStorage.getItem('sh-lang'); if(s==='en'||s==='ar') setLang(s); }catch(e){}
 
   /* Dynamic content from data/site.json */
   fetch('data/site.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
@@ -504,7 +588,7 @@ footer.site a{color:var(--text)}
     var gal=document.getElementById('gal');
     (d.gallery||[]).forEach(function(g){
       var f=document.createElement('figure'); var img=document.createElement('img');
-      img.loading='lazy'; img.src=g.src; img.alt=g.en;
+      img.loading='lazy'; img.decoding='async'; img.width=g.w||1600; img.height=g.h||736; img.src=g.src; img.alt=g.ar+' / '+g.en;
       var c=document.createElement('figcaption');
       c.innerHTML='<span data-l="ar"></span><span data-l="en"></span>';
       c.querySelector('[data-l=ar]').textContent=g.ar; c.querySelector('[data-l=en]').textContent=g.en;
@@ -551,10 +635,10 @@ footer.site a{color:var(--text)}
     var hp=clamp(-hero.getBoundingClientRect().top/(hero.offsetHeight-window.innerHeight));
     heroBg.style.transform='scale('+(1.18-0.12*ease(hp))+') translateY('+(-4*hp)+'%)';
     var lp=clamp((hp-0.0)/0.3);
-    heroLogo.style.opacity=0.25+0.75*ease(lp);
+    heroLogo.style.opacity=0.55+0.45*ease(lp);
     heroLogo.style.transform='translateY('+(24*(1-ease(lp)))+'px) scale('+(0.96+0.04*ease(lp))+')';
     var cp=clamp((hp-0.1)/0.3);
-    heroCopy.style.opacity=0.2+0.8*ease(cp);
+    heroCopy.style.opacity=0.5+0.5*ease(cp);
     heroCopy.style.transform='translateY('+(30*(1-ease(cp)))+'px)';
     heroLogo.style.transform+=' translateY('+(-40*clamp((hp-0.65)/0.35))+'px)';
 
@@ -620,7 +704,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
   }
   var first=null;
   jets.forEach(function(j,i){
-    var b=document.createElement('button'); b.type='button'; b.setAttribute('role','tab'); b.textContent=(document.body.classList.contains('en')?j.en:j.ar)||j.name;
+    var b=document.createElement('button'); b.type='button'; b.setAttribute('role','tab'); var sa=document.createElement('span'); sa.setAttribute('data-l','ar'); sa.textContent=j.ar||j.name; var se=document.createElement('span'); se.setAttribute('data-l','en'); se.textContent=j.en||j.name; b.appendChild(sa); b.appendChild(se); b.setAttribute('aria-selected','false');
     b.addEventListener('click',function(){ show(j,b); });
     list.appendChild(b); if(i===0) first=b;
   });
@@ -695,6 +779,34 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     }, { rootMargin: '-45% 0px -50% 0px' });
     Object.keys(map).forEach(function(id){ var el = document.getElementById(id); if (el) io.observe(el); });
   }
+})();
+</script>
+
+<script>
+/* Trailer: grows as it reaches the centre, plays only while on screen, user can pause */
+(function(){
+  var frame=document.getElementById('trailerFrame'), v=document.getElementById('trailerVideo'), btn=document.getElementById('trailerToggle');
+  if(!frame||!v) return;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, userPaused=reduce, onScreen=false;
+  function label(){ var p=v.paused; btn.setAttribute('aria-pressed',p?'true':'false'); btn.setAttribute('aria-label',p?'تشغيل الفيديو / Play video':'إيقاف الفيديو مؤقتاً / Pause video'); }
+  function tryPlay(){ if(userPaused||!onScreen) return; v.preload='auto'; var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); }
+  btn.addEventListener('click',function(){ if(v.paused){ userPaused=false; onScreen=true; tryPlay(); } else { userPaused=true; v.pause(); } });
+  v.addEventListener('play',label); v.addEventListener('pause',label); label();
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){ onScreen=e.isIntersecting; if(onScreen) tryPlay(); else v.pause(); }); },{threshold:.35}).observe(frame);
+  }
+  if(reduce) return;
+  var ticking=false;
+  function update(){
+    ticking=false;
+    var r=frame.getBoundingClientRect(), vh=innerHeight;
+    var p=Math.max(0,Math.min(1,(vh-r.top)/(vh*0.75)));
+    var e=1-Math.pow(1-p,3);
+    frame.style.transform='scale('+(0.86+0.14*e).toFixed(4)+')';
+    frame.style.borderRadius=(28-16*e).toFixed(1)+'px';
+  }
+  addEventListener('scroll',function(){ if(!ticking){ticking=true;requestAnimationFrame(update)} },{passive:true});
+  addEventListener('resize',update); update();
 })();
 </script>
 </body>

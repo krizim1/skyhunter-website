@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://skyhunter.balloora.com/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://skyhunter.balloora.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skyhunter.balloora.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skyhunter.balloora.com/"/>
+    <image:image><image:loc>https://skyhunter.balloora.com/assets/brand/og-ar.jpg</image:loc></image:image>
+    <image:image><image:loc>https://skyhunter.balloora.com/assets/maps/suhail.webp</image:loc></image:image>
+    <image:image><image:loc>https://skyhunter.balloora.com/assets/maps/lucienne.webp</image:loc></image:image>
+    <image:image><image:loc>https://skyhunter.balloora.com/assets/maps/lazuria.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://skyhunter.balloora.com/assets/video/gameplay-poster.jpg</video:thumbnail_loc>
+      <video:title>Sky Hunter gameplay | قناص السماء</video:title>
+      <video:description>Real gameplay captured on iPhone: take-off, dogfights above the clouds and a city flyover.</video:description>
+      <video:content_loc>https://skyhunter.balloora.com/assets/video/gameplay-1280.mp4</video:content_loc>
+      <video:duration>32</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://skyhunter.balloora.com/?lang=en</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://skyhunter.balloora.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skyhunter.balloora.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skyhunter.balloora.com/"/>
+  </url>
+  <url><loc>https://skyhunter.balloora.com/privacy.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://skyhunter.balloora.com/terms.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://skyhunter.balloora.com/delete-account.html</loc><lastmod>2026-12-07</lastmod></url>
+</urlset>

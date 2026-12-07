@@ -45,34 +45,46 @@
   ],
   "gallery": [
     {
-      "src": "assets/gameplay/01_dawn_02.jpg",
+      "src": "assets/gameplay/01_dawn_02.webp",
       "ar": "فجر المدينة",
-      "en": "Dawn over the city"
+      "en": "Dawn over the city",
+      "w": 1600,
+      "h": 736
     },
     {
-      "src": "assets/gameplay/02_naval_02.jpg",
+      "src": "assets/gameplay/02_naval_02.webp",
       "ar": "المعركة البحرية",
-      "en": "Naval combat"
+      "en": "Naval combat",
+      "w": 1600,
+      "h": 736
     },
     {
-      "src": "assets/gameplay/03_lucienne_00.jpg",
+      "src": "assets/gameplay/03_lucienne_00.webp",
       "ar": "لوسيان",
-      "en": "Lucienne"
+      "en": "Lucienne",
+      "w": 1600,
+      "h": 736
     },
     {
-      "src": "assets/gameplay/05_naval_00.jpg",
+      "src": "assets/gameplay/05_naval_00.webp",
       "ar": "صد الهجوم من البحر",
-      "en": "Repelling the sea attack"
+      "en": "Repelling the sea attack",
+      "w": 1600,
+      "h": 736
     },
     {
-      "src": "assets/gameplay/08_sunset_06.jpg",
+      "src": "assets/gameplay/08_sunset_06.webp",
       "ar": "الغروب فوق المدينة",
-      "en": "Sunset over the city"
+      "en": "Sunset over the city",
+      "w": 1600,
+      "h": 736
     },
     {
-      "src": "assets/gameplay/09_lucienne_04.jpg",
+      "src": "assets/gameplay/09_lucienne_04.webp",
       "ar": "الاعتراض فوق لوسيان",
-      "en": "Intercepting over Lucienne"
+      "en": "Intercepting over Lucienne",
+      "w": 1600,
+      "h": 736
     }
   ],
   "jets": [
