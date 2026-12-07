@@ -78,103 +78,143 @@
   "jets": [
     {
       "id": "asifa",
-      "name": "Asifa",
-      "file": "assets/jets/Jet_asifa.glb"
+      "name": "Asifa AS-20",
+      "file": "assets/jets/Jet_asifa.glb",
+      "ar": "عاصفة AS-20",
+      "en": "Asifa AS-20"
     },
     {
       "id": "barq",
-      "name": "Barq",
-      "file": "assets/jets/Jet_barq.glb"
+      "name": "Barq BR-6",
+      "file": "assets/jets/Jet_barq.glb",
+      "ar": "برق BR-6",
+      "en": "Barq BR-6"
     },
     {
       "id": "falak",
-      "name": "Falak",
-      "file": "assets/jets/Jet_falak.glb"
+      "name": "Falak FK-39",
+      "file": "assets/jets/Jet_falak.glb",
+      "ar": "فلك FK-39",
+      "en": "Falak FK-39"
     },
     {
       "id": "ghaim",
-      "name": "Ghaim",
-      "file": "assets/jets/Jet_ghaim.glb"
+      "name": "Ghaim GH-15",
+      "file": "assets/jets/Jet_ghaim.glb",
+      "ar": "غيم GH-15",
+      "en": "Ghaim GH-15"
     },
     {
       "id": "hares",
-      "name": "Hares",
-      "file": "assets/jets/Jet_hares.glb"
+      "name": "Hares HR-14",
+      "file": "assets/jets/Jet_hares.glb",
+      "ar": "حارس HR-14",
+      "en": "Hares HR-14"
     },
     {
       "id": "hawam",
-      "name": "Hawam",
-      "file": "assets/jets/Jet_hawam.glb"
+      "name": "Hawam HV-8",
+      "file": "assets/jets/Jet_hawam.glb",
+      "ar": "حوّام HV-8",
+      "en": "Hawam HV-8"
     },
     {
       "id": "hazm",
-      "name": "Hazm",
-      "file": "assets/jets/Jet_hazm.glb"
+      "name": "Hazm HZ-4",
+      "file": "assets/jets/Jet_hazm.glb",
+      "ar": "حزم HZ-4",
+      "en": "Hazm HZ-4"
     },
     {
       "id": "jabbar",
-      "name": "Jabbar",
-      "file": "assets/jets/Jet_jabbar.glb"
+      "name": "Jabbar JB-1",
+      "file": "assets/jets/Jet_jabbar.glb",
+      "ar": "جبّار JB-1",
+      "en": "Jabbar JB-1"
     },
     {
       "id": "kasir",
-      "name": "Kasir",
-      "file": "assets/jets/Jet_kasir.glb"
+      "name": "Kasir KS-20",
+      "file": "assets/jets/Jet_kasir.glb",
+      "ar": "كاسر KS-20",
+      "en": "Kasir KS-20"
     },
     {
       "id": "najm",
-      "name": "Najm",
-      "file": "assets/jets/Jet_najm.glb"
+      "name": "Najm NJ-7",
+      "file": "assets/jets/Jet_najm.glb",
+      "ar": "نجم NJ-7",
+      "en": "Najm NJ-7"
     },
     {
       "id": "nimr",
-      "name": "Nimr",
-      "file": "assets/jets/Jet_nimr.glb"
+      "name": "Nimr NM-2",
+      "file": "assets/jets/Jet_nimr.glb",
+      "ar": "نمر NM-2",
+      "en": "Nimr NM-2"
     },
     {
       "id": "raad",
-      "name": "Raad",
-      "file": "assets/jets/Jet_raad.glb"
+      "name": "Raad RD-9",
+      "file": "assets/jets/Jet_raad.glb",
+      "ar": "رعد RD-9",
+      "en": "Raad RD-9"
     },
     {
       "id": "rumh",
-      "name": "Rumh",
-      "file": "assets/jets/Jet_rumh.glb"
+      "name": "Rumh RM-104",
+      "file": "assets/jets/Jet_rumh.glb",
+      "ar": "رمح RM-104",
+      "en": "Rumh RM-104"
     },
     {
       "id": "sahm",
-      "name": "Sahm",
-      "file": "assets/jets/Jet_sahm.glb"
+      "name": "Sahm SH-3",
+      "file": "assets/jets/Jet_sahm.glb",
+      "ar": "سهم SH-3",
+      "en": "Sahm SH-3"
     },
     {
       "id": "saif",
-      "name": "Saif",
-      "file": "assets/jets/Jet_saif.glb"
+      "name": "Saif SF-12",
+      "file": "assets/jets/Jet_saif.glb",
+      "ar": "سيف SF-12",
+      "en": "Saif SF-12"
     },
     {
       "id": "samoom",
-      "name": "Samoom",
-      "file": "assets/jets/Jet_samoom.glb"
+      "name": "Samoom SM-30",
+      "file": "assets/jets/Jet_samoom.glb",
+      "ar": "سموم SM-30",
+      "en": "Samoom SM-30"
     },
     {
       "id": "saqr",
-      "name": "Saqr",
-      "file": "assets/jets/Jet_saqr.glb"
+      "name": "Saqr SQ-4",
+      "file": "assets/jets/Jet_saqr.glb",
+      "ar": "صقر SQ-4",
+      "en": "Saqr SQ-4"
     },
     {
       "id": "shabah",
-      "name": "Shabah",
-      "file": "assets/jets/Jet_shabah.glb"
+      "name": "Shabah SB-117",
+      "file": "assets/jets/Jet_shabah.glb",
+      "ar": "شبح SB-117",
+      "en": "Shabah SB-117"
     },
     {
       "id": "shaheen",
-      "name": "Shaheen",
-      "file": "assets/jets/Jet_shaheen.glb"
+      "name": "Shaheen SH-1",
+      "file": "assets/jets/Jet_shaheen.glb",
+      "ar": "شاهين SH-1",
+      "en": "Shaheen SH-1"
     },
     {
       "id": "tayf",
-      "name": "Tayf",
-      "file": "assets/jets/Jet_tayf.glb"
+      "name": "Tayf TF-35",
+      "file": "assets/jets/Jet_tayf.glb",
+      "ar": "طيف TF-35",
+      "en": "Tayf TF-35"
     }
   ],
   "links": {
