@@ -460,7 +460,6 @@ h1.hero-title{font-size:clamp(32px,min(7vw,9svh),76px);margin:12px 0 8px}
 <nav class="topnav" aria-label="Sections">
   <a href="#trailer"><span data-l="ar">شاهد</span><span data-l="en">Watch</span></a>
   <a href="#campaign"><span data-l="ar">الحملة</span><span data-l="en">Campaign</span></a>
-  <a href="#updates"><span data-l="ar">التحديثات</span><span data-l="en">Updates</span></a>
   <a href="#gallery"><span data-l="ar">اللقطات</span><span data-l="en">Screens</span></a>
   <a href="#components"><span data-l="ar">داخل اللعبة</span><span data-l="en">In-game</span></a>
   <a href="#jets"><span data-l="ar">الطائرات</span><span data-l="en">Jets</span></a>
@@ -551,12 +550,6 @@ h1.hero-title{font-size:clamp(32px,min(7vw,9svh),76px);margin:12px 0 8px}
     </div>
   </section>
 
-  <!-- 2b. WHAT'S NEW (rendered from data/site.json) -->
-  <section class="block" id="updates">
-    <p class="eyebrow reveal"><span data-l="ar">جديد اللعبة</span><span data-l="en">What's new</span></p>
-    <h2 class="reveal"><span data-l="ar">قناص السماء <em>بحلّة جديدة</em></span><span data-l="en">Sky Hunter. <em>A new look.</em></span></h2>
-    <ol class="timeline" id="updateList" aria-live="polite"></ol>
-  </section>
 
   <!-- 2c. GALLERY (rendered from data/site.json, native horizontal scroller) -->
   <section class="block" id="gallery" style="padding-top:0">
@@ -809,7 +802,7 @@ h1.hero-title{font-size:clamp(32px,min(7vw,9svh),76px);margin:12px 0 8px}
   /* Dynamic content from data/site.json */
   fetch('data/site.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
     var ul=document.getElementById('updateList');
-    (d.updates||[]).forEach(function(u,i){
+    if(ul) (d.updates||[]).forEach(function(u,i){
       var li=document.createElement('li'); if(u.status==='soon') li.className='soon';
       li.style.setProperty('--dl',(i*0.06)+'s');
       li.innerHTML='<span class="d"></span><span class="t"><span data-l="ar"></span><span data-l="en"></span></span>';
