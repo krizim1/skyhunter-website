@@ -45,39 +45,34 @@
   ],
   "gallery": [
     {
-      "src": "assets/shots/skyhunter_phone_gameplay.jpg",
-      "ar": "اللعب",
-      "en": "Gameplay"
-    },
-    {
-      "src": "assets/shots/skyhunter_phone_campaign.jpg",
-      "ar": "الحملة",
-      "en": "Campaign"
-    },
-    {
-      "src": "assets/shots/skyhunter_phone_hangar.jpg",
-      "ar": "الحظيرة",
-      "en": "Hangar"
-    },
-    {
-      "src": "assets/shots/skyhunter_phone_storm.jpg",
-      "ar": "العاصفة",
-      "en": "Storm"
-    },
-    {
-      "src": "assets/shots/skyhunter_phone_dawn_city.jpg",
+      "src": "assets/gameplay/01_dawn_02.jpg",
       "ar": "فجر المدينة",
       "en": "Dawn over the city"
     },
     {
-      "src": "assets/shots/skyhunter_phone_briefing.jpg",
-      "ar": "الإحاطة",
-      "en": "Briefing"
+      "src": "assets/gameplay/02_naval_02.jpg",
+      "ar": "المعركة البحرية",
+      "en": "Naval combat"
     },
     {
-      "src": "assets/shots/skyhunter_phone_banking.jpg",
-      "ar": "الرصيد",
-      "en": "Balance"
+      "src": "assets/gameplay/03_lucienne_00.jpg",
+      "ar": "لوسيان",
+      "en": "Lucienne"
+    },
+    {
+      "src": "assets/gameplay/05_naval_00.jpg",
+      "ar": "صد الهجوم من البحر",
+      "en": "Repelling the sea attack"
+    },
+    {
+      "src": "assets/gameplay/08_sunset_06.jpg",
+      "ar": "الغروب فوق المدينة",
+      "en": "Sunset over the city"
+    },
+    {
+      "src": "assets/gameplay/09_lucienne_04.jpg",
+      "ar": "الاعتراض فوق لوسيان",
+      "en": "Intercepting over Lucienne"
     }
   ],
   "jets": [
