@@ -72,3 +72,4 @@ footer.site nav a{color:var(--text);text-decoration:none;padding:10px 2px;displa
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js-reveal article.clause{opacity:1;transform:none}article.clause{transition:none}}
 .badges .soon{position:relative;cursor:not-allowed}.badges .soon img{filter:grayscale(1) brightness(.75);opacity:.55}.soon-tag{position:absolute;top:-8px;inset-inline-end:-6px;background:var(--gold);color:var(--gold-ink);font-size:11px;font-weight:900;border-radius:999px;padding:1px 9px}
+article.clause::before{top:18px;bottom:18px;height:auto;width:3px;border-radius:3px}

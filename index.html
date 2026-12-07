@@ -581,6 +581,13 @@ main>section.block+section.block::before,#trailer+section::before{content:"";pos
   -webkit-mask:linear-gradient(90deg,#000 22px,transparent 22px calc(100% - 22px),#000 calc(100% - 22px));mask:linear-gradient(90deg,#000 22px,transparent 22px calc(100% - 22px),#000 calc(100% - 22px))}
 .cv-c{width:34px;height:34px}
 .cv-c.tl{border-top-left-radius:16px}.cv-c.tr{border-top-right-radius:16px}.cv-c.bl{border-bottom-left-radius:16px}.cv-c.br{border-bottom-right-radius:16px}
+
+/* Side accent stripes: inset and rounded so they follow the card's rounded corners */
+.card::before,.cp::before,.threat-card::before{top:18px!important;bottom:18px!important;height:auto!important;width:3px!important;border-radius:3px}
+/* Trailer frame corners as rounded arcs (physical corners so they are right in Arabic and English) */
+.trailer-frame::before,.trailer-frame::after{width:46px;height:46px;border:2px solid var(--cyan)!important;border-radius:0}
+.trailer-frame::before{top:14px;left:14px;right:auto;border-right:0!important;border-bottom:0!important;border-top-left-radius:18px}
+.trailer-frame::after{bottom:14px;right:14px;left:auto;border-left:0!important;border-top:0!important;border-bottom-right-radius:18px}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="قناص السماء | Sky Hunter">
